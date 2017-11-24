@@ -128,7 +128,7 @@ For example, to run the command `hm_info player` in chat, type: `!info player`.
 
     Displays, privately, everything halfMod knows about the player(s).
 
-# enderbow.hmo
+# enderbow
 
 * `hm_enderbow`
 
