@@ -62,4 +62,18 @@ The first time you call this function from within a plugin, the pointer passed w
 
 The struct contains the file descriptor for the halfShell server, so any calls that send data to halfShell will fail if the struct was not stored in the `onPluginStart` event.
 
+Example `onPluginStart` event:
+```
+int onPluginStart(hmHandle &handle, hmGlobal *global)
+{
+    recallGlobal(global);
+    handle.pluginInfo("Total Recall",
+                      "nigel",
+                      "Storing the hmGlobal struct for future use!"
+                      "v0.0.1",
+                      "http://harrison.ford.justca.me/to/recall/his/struct");
+}
+```
+The `hmHandle::pluginInfo()` function is required to be inside the `onPluginStart` event or the plugin will fail to load.
+
 # More coming soon...
