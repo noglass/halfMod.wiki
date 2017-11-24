@@ -49,8 +49,8 @@ int onHShellDisconnect(hmHandle&,smatch);  // Called when halfMod has disconnect
 ```
 There are two exceptions to the events:
 ```
-int onPluginStart(hmHandle&,hmGlobal*);       // Called on plugin load
-int onPluginEnd(hmHandle&);                   // Called on plugin unload
+void onPluginStart(hmHandle&,hmGlobal*);       // Called on plugin load
+void onPluginEnd(hmHandle&);                   // Called on plugin unload
 ```
 The `hmGlobal` struct is passed as a pointer to the `onPluginStart` event. This is the only place a plugin can obtain this info. It is very important that you always pass this struct to the `recallGlobal(hmGlobal*)` function from within this event.
 ```
@@ -64,7 +64,7 @@ The struct contains the file descriptor for the halfShell server, so any calls t
 
 Example `onPluginStart` event:
 ```
-int onPluginStart(hmHandle &handle, hmGlobal *global)
+void onPluginStart(hmHandle &handle, hmGlobal *global)
 {
     recallGlobal(global);
     handle.pluginInfo("Total Recall",
