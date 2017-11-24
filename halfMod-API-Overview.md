@@ -89,5 +89,55 @@ int onPlayerJoin(hmHandle &handle, smatch args)
 ```
 The only thing we needed to `recallGlobal()` for was to get the total number of players online, but inside of `hmReplyToClient()`, `hmOutVerbose()`, and `hmGetPlayerFlags()` there are calls to `recallGlobal()`. This means these functions would not have _functioned_ without passing the pointer of `hmGlobal` to `recallGlobal()` in the `onPluginStart` event.
 
+# hmHandle Class
+
+Each plugin is tied to an `hmHandle` object. Everything about the plugin is held inside of it. This is how you will register commands, hook regex patterns, create timers, and basically everything else the plugin does.
+
+`hmHandle::hmHandle()` Constructor is used internally by halfMod.
+
+`hmHandle::hmHandle(std::string,hmGlobal*)` Constructor is used internally by halfMod.
+
+`void hmHandle::load(std::string,hmGlobal*)` Used internally by halfMod to load the plugin. Using this inside of a plugin will likely break everything.
+
+`void hmHandle::unload()` Used internally by halfMod to unload the plugin. Using this inside of a plugin will likely break everything.
+
+For standalone programs using the halfMod API, see `plugininfo.cpp`.
+
+`std::string hmHandle::getAPI()` Returns the halfMod API version used to compile the plugin. This is initialized inside the `hmHandle::pluginInfo()` function.
+
+```
+void hmHandle::pluginInfo(std::string name,std::string author,std::string description,std::string version,std::string url)
+```
+This function should be called from within the `onPluginStart` event to define the plugin information.
+
+```
+hmInfo hmHandle::getInfo()
+```
+Used internally by halfMod to obtain the hmInfo struct that was defined by the `hmHandle::pluginInfo()` function.
+
+```
+int hmHandle::hookEvent(int event,std::string function)
+```
+Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default. Event ID's can be found inside `./src/api/halfmod.h`. `function` is the name of the function defined within the plugin.
+
+```
+int hmHandle::regAdminCmd(std::string command,std::string function,int flags,std::string description = "")
+```
+Registers a command of the name `function`, not a pointer to the function, but just the name of it.  
+
+`command` is the command name used to call `function`.  
+`function` is the name of the function to be called. This function is always an int.  
+`flags` is the access level a player is required to have to be able to use the command.  
+`description` is optional and is displayed in the output of the `hm_info` command.  
+
+Syntax for the command's function:
+```
+int comFunc(hmHandle &handle,std::string client,std::string args[],int argc)
+```
+`handle` is this plugin.  
+`client` is the name of the player that ran the command.  
+`args` is filled with the arguments passed to the command. `args[0]` will always be the command name.  
+`argc` is the size of `args`.
+
 # More coming soon...
 This might just take longer than actually writing the API did...
