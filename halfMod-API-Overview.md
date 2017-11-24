@@ -42,13 +42,24 @@ int onPlayerDeath(hmHandle&,smatch);       // Called when a player dies
 // 1 = player name, 2 = death message
 int onWorldInit(hmHandle&,smatch);         // Called when the world has completely finished initializing
 // 1 = world prep time
-int onPluginStart(hmHandle&,smatch);       // Called on plugin load
-// smatch is empty
-int onPluginEnd(hmHandle&,smatch);         // Called on plugin unload
-// smatch is empty
 int onHShellConnect(hmHandle&,smatch);     // Called when halfMod has connected to halfShell
 // 1 = halfShell version, 2 = minecraft screen name, 3 = minecraft version
 int onHShellDisconnect(hmHandle&,smatch);  // Called when halfMod has disconnected from halfShell
 // smatch is empty
 ```
-More coming soon...
+There are two exceptions to the events:
+```
+int onPluginStart(hmHandle&,hmGlobal*);       // Called on plugin load
+int onPluginEnd(hmHandle&);                   // Called on plugin unload
+```
+The `hmGlobal` struct is passed as a pointer to the `onPluginStart` event. This is the only place a plugin can obtain this info. It is very important that you always pass this struct to the `recallGlobal(hmGlobal*)` function from within this event.
+```
+hmGlobal *recallGlobal(hmGlobal *global);
+```
+This is a very basic function. It was the solution to passing all needed info including players and server settings to each plugin without using any `global` variables.
+
+The first time you call this function from within a plugin, the pointer passed will be statically assigned inside the function. Each plugin has its own environment that no other plugin can communicate with or change. Whenever you call the `recallGlobal()` function it will return the stored pointer. So you can _recall_ the struct elsewhere.
+
+The struct contains the file descriptor for the halfShell server, so any calls that send data to halfShell will fail if the struct was not stored in the `onPluginStart` event.
+
+# More coming soon...
