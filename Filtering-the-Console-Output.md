@@ -19,3 +19,21 @@ The patterns are C++ regex style. This is pretty much like every other style exc
 The pattern is searched across the entire line, so if you do not include any word boundaries (`^` or `$`, for example) then the pattern can be found anywhere on the line. Patterns can be as loose or strict as you like. However, the looser the pattern, the more possibility of catching unintended lines. For example, if you wanted to make a non-blocking pattern for lines like this:
 ```
 [22:22:22] [Server thread/WARN]: Boat moved wrongly!
+```
+You could simply use:
+```
+0 Boat moved wrongly!
+```
+But that would also catch a line like this:
+```
+[22:22:23] [Server thread/INFO]: <nigel> !message marty Boat moved wrongly!
+```
+Now this wouldn't be the end of the world, because this is just a non-blocking pattern, so the mailbox plugin will still see the command. Regardless, more detail in the pattern should be used to prevent this:
+```
+0 ^\[([0-9]{2}:){2}[0-9]{2}\] \[Server thread/WARN\]: [^ ]+ moved wrongly!
+```
+Now the pattern will only catch the correct lines, I also made it match for anything at all moving wrongly, not just boats.
+
+# Rehashing
+
+The `consolefilter.txt` file is hashed when halfMod starts, but can be rehashed at any time by running the `hm_rehashfilter` command either from the console or from chat with `!rehashfilter`.
