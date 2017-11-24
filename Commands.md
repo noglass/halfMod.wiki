@@ -1,3 +1,7 @@
+All commands that begin with `hm_` can be run from chat by replacing the `hm_` with a `!`.
+
+For example, to run the command `hm_info player` in chat, type: `!info player`.
+
 # Internal halfMod Commands
 
 * `hm`
@@ -123,3 +127,72 @@
 * `hm_whois <target>`
 
     Displays, privately, everything halfMod knows about the player(s).
+
+# enderbow.hmo
+
+* `hm_enderbow`
+
+    Enable/Disable ender bows.
+
+# mailbox.hmo
+
+* `hm_message <player> <message ...>`
+
+    Leave a message for `player`.
+* `hm_sendchest <player> [message ...]`
+
+    Stand on top of a chest to seal and mail its contents to `player`.
+* `hm_senditem <player> [message ...]`
+
+    Throw an item on the ground and send it to a player.
+* `hm_sendxp <player> <XP> [message ...]`
+
+    Send `XP` experience levels to `player`. `XP` must be valid, and you must have enough to send. XP will be sent as actual XP points instead of levels. The exact amount of XP points you lost will be given to `player`.
+* `hm_mailbox`
+
+    Check your mailbox.
+* `hm_mb_open <item>`
+
+    Open the `item`th item in your mailbox.
+* `hm_mb_accept <item>`
+
+    Accept the attachment from the `item`th item in your mailbox.
+* `hm_mb_return <item> [message ...]`
+
+    Return the attachment from the `item`th item in your mailbox to the original sender with an optional message.
+* `hm_mb_delete <item>`
+
+    Delete the `item`th item in your mailbox. You will lose any unclaimed attachments.
+
+# reservedslots.hmo
+
+* `hm_reservedslots <slots>`
+
+    Set the number of slots to keep reserved to `slots`. Default is `1`.
+
+# statbar.hmo
+
+* `hm_statbar on|off`
+
+    Enable/Disable the statbar.
+* `hm_statbar timer <N>`
+
+    Set the amount of seconds to wait between updates.
+* `hm_statbar displayteam [color]`
+
+    Define a team to display the statbar for. Empty team will display to everyone.
+* `hm_statbar displaytype <graph|list>`
+
+    Set the display type to either graph or list. Graph can only display one stat while list can have many.
+* `hm_statbar addstat <totalmemory|usedmemory|freememory|halfmodmemory|minecraftmemory|totalcpu|halfmodcpu|minecraftcpu|uptime>`
+
+    Add a stat to be displayed.
+* `hm_statbar removestat <totalmemory|usedmemory|freememory|halfmodmemory|minecraftmemory|totalcpu|halfmodcpu|minecraftcpu|uptime>`
+
+    Remove a stat from being displayed.
+
+# telepearl.hmo
+
+* `hm_telepearl [player]`
+
+    Set the player that your enderpearls will summon. Empty `player` will disable the telepearl for you so your pearls will work like normal.
