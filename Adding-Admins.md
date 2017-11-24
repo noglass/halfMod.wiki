@@ -60,3 +60,7 @@ FLAG_CHEATS       (x) =   Commands like give, xp, enchant, etc...
 FLAG_WEATHER      (y) =   Can change the weather
 FLAG_ROOT         (z) =   Magic flag which grants all flags
 ```
+
+# Reloading the config
+
+The admin config file is automatically loaded at startup, but can be reloaded at any time by running the `hm_reloadadmins` command from the console or from chat with `!reloadadmins`.
