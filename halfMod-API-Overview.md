@@ -140,7 +140,8 @@ int comFunc(hmHandle &handle,std::string client,std::string args[],int argc)
 `client` is the name of the player that ran the command.  
 `args` is filled with the arguments passed to the command. `args[0]` will always be the command name.  
 `argc` is the size of `args`.  
-Returning non-0 halts further processing of the server line. Useful for chat messages so they don't trigger `onPlayerText` events as well, unless that's what you want to do.
+Returning non-0 halts further processing of the server line. Useful for chat messages so they don't trigger `onPlayerText` events as well, unless that's what you want to do.  
+In the event that multiple commands have been registered with the same name, the first one found is the only one that will trigger.
 
 # More coming soon...
 This might just take longer than actually writing the API did...
