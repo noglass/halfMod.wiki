@@ -118,7 +118,8 @@ Used internally by halfMod to obtain the hmInfo struct that was defined by the `
 ```
 int hmHandle::hookEvent(int event,std::string function)
 ```
-Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default. Event ID's can be found inside `./src/api/halfmod.h`. `function` is the name of the function defined within the plugin.
+Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default. Event ID's can be found inside `./src/api/halfmod.h`. `function` is the name of the function defined within the plugin.  
+Returns the total number of events hooked or `-1` on error.
 
 ```
 int hmHandle::regAdminCmd(std::string command,std::string function,int flags,std::string description = "")
@@ -129,6 +130,7 @@ Registers a command of the name `function`, not a pointer to the function, but j
 `function` is the name of the function to be called. This function is always an int.  
 `flags` is the access level a player is required to have to be able to use the command.  
 `description` is optional and is displayed in the output of the `hm_info` command.  
+Returns the total number of commands registered by the plugin or `-1` on error.
 
 Syntax for the command's function:
 ```
@@ -137,7 +139,8 @@ int comFunc(hmHandle &handle,std::string client,std::string args[],int argc)
 `handle` is this plugin.  
 `client` is the name of the player that ran the command.  
 `args` is filled with the arguments passed to the command. `args[0]` will always be the command name.  
-`argc` is the size of `args`.
+`argc` is the size of `args`.  
+Returning non-0 halts further processing of the server line. Useful for chat messages so they don't trigger `onPlayerText` events as well, unless that's what you want to do.
 
 # More coming soon...
 This might just take longer than actually writing the API did...
