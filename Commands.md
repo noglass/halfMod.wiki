@@ -27,7 +27,7 @@ For example, to run the command `hm_info player` in chat, type: `!info player`.
     Print credits.
 * `hm_exec <cfg file name>`
 
-    Execute a file as the server. Each line being a separate command.
+    Execute a file as the server. Each line being a separate command. halfMod commands as well as minecraft commands are allowed here.
 * `hm_info [page]`
 
     Lists all commands registered from loaded plugins. Displays 10 per page.
