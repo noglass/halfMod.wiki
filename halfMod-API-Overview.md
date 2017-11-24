@@ -76,4 +76,17 @@ int onPluginStart(hmHandle &handle, hmGlobal *global)
 ```
 The `hmHandle::pluginInfo()` function is required to be inside the `onPluginStart` event or the plugin will fail to load.
 
+Now to recall and use some of the data:
+```
+int onPlayerJoin(hmHandle &handle, smatch args)
+{
+    hmGlobal *global;
+    global = recallGlobal(global);
+    hmReplyToClient(args[1].str(),"Welcome to the server! There are currently " + data2str("%i",global->players.size()) + " players online.");
+    hmOutVerbose("Client " + args[1].str() + " has joined and has flags: " + data2str("%i",hmGetPlayerFlags(args[1].str())));
+    return 0;
+}
+```
+The only thing we needed to `recallGlobal()` for was to get the total number of players online, but inside of `hmReplyToClient()`, `hmOutVerbose()`, and `hmGetPlayerFlags()` there are calls to `recallGlobal()`. This means these functions would not have _functioned_ without passing the pointer of `hmGlobal` to `recallGlobal()` in the `onPluginStart` event.
+
 # More coming soon...
