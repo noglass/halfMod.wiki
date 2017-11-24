@@ -50,7 +50,7 @@ For example, to run the command `hm_info player` in chat, type: `!info player`.
 
     Print various version info.
 
-# admincmds.hmo
+# admincmds
 
 * `hm_ban <target> [minutes] [reason]`
 
@@ -113,7 +113,7 @@ For example, to run the command `hm_info player` in chat, type: `!info player`.
 
     Kill player(s) with an explosion.
 
-# baseplayerinfo.hmo
+# baseplayerinfo
 
 * `hm_seen <player>`
 
@@ -134,7 +134,7 @@ For example, to run the command `hm_info player` in chat, type: `!info player`.
 
     Enable/Disable ender bows.
 
-# mailbox.hmo
+# mailbox
 
 * `hm_message <player> <message ...>`
 
@@ -164,13 +164,13 @@ For example, to run the command `hm_info player` in chat, type: `!info player`.
 
     Delete the `N`th item in your mailbox. You will lose any unclaimed attachments.
 
-# reservedslots.hmo
+# reservedslots
 
 * `hm_reservedslots <slots>`
 
     Set the number of slots to keep reserved to `slots`. Default is `1`.
 
-# statbar.hmo
+# statbar
 
 * `hm_statbar on|off`
 
@@ -191,7 +191,7 @@ For example, to run the command `hm_info player` in chat, type: `!info player`.
 
     Remove a stat from being displayed.
 
-# telepearl.hmo
+# telepearl
 
 * `hm_telepearl [player]`
 
