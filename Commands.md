@@ -151,18 +151,18 @@ For example, to run the command `hm_info player` in chat, type: `!info player`.
 * `hm_mailbox`
 
     Check your mailbox.
-* `hm_mb_open <item>`
+* `hm_mb_open <N>`
 
-    Open the `item`th item in your mailbox.
-* `hm_mb_accept <item>`
+    Open the `N`th item in your mailbox.
+* `hm_mb_accept <N>`
 
-    Accept the attachment from the `item`th item in your mailbox.
-* `hm_mb_return <item> [message ...]`
+    Accept the attachment from the `N`th item in your mailbox.
+* `hm_mb_return <N> [message ...]`
 
-    Return the attachment from the `item`th item in your mailbox to the original sender with an optional message.
-* `hm_mb_delete <item>`
+    Return the attachment from the `N`th item in your mailbox to the original sender with an optional message.
+* `hm_mb_delete <N>`
 
-    Delete the `item`th item in your mailbox. You will lose any unclaimed attachments.
+    Delete the `N`th item in your mailbox. You will lose any unclaimed attachments.
 
 # reservedslots.hmo
 
