@@ -108,7 +108,8 @@ Each plugin is tied to an `hmHandle` object. Everything about the plugin is held
 ```
 void hmHandle::pluginInfo(std::string name,std::string author,std::string description,std::string version,std::string url)
 ```
-This function should be called from within the `onPluginStart` event to define the plugin information.
+This function defines the plugin information.  
+**It must be called from within the `onPluginStart` event or the plugin will fail to load!!**
 
 ```
 hmInfo hmHandle::getInfo()
