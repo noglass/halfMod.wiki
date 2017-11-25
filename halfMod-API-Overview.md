@@ -8,7 +8,7 @@ Returning a non-0 value from an event will tell halfMod to stop processing this 
 
 The arguments passed to every event are the same. The first argument is the `hmHandle` class that contains the current plugin. The second argument is a `regex` `smatch`. The `smatch` will contain various pieces of info. The first index, `[0]`, of the `smatch` will contain the full, unmodified line of server output that triggered the event. The following indexes will contain split info from the line in the order of appearance.
 
-Full list of built in events:
+### Full list of built in events:
 ```
 int onPlayerConnect(hmHandle&,smatch);     // Called when a player connects
 // 1 = player name, 2 = ip, 3 = port
@@ -47,7 +47,7 @@ int onHShellConnect(hmHandle&,smatch);     // Called when halfMod has connected 
 int onHShellDisconnect(hmHandle&,smatch);  // Called when halfMod has disconnected from halfShell
 // smatch is empty
 ```
-There are two exceptions to the events:
+### There are two exceptions to the events:
 ```
 void onPluginStart(hmHandle&,hmGlobal*);       // Called on plugin load
 void onPluginEnd(hmHandle&);                   // Called on plugin unload
@@ -62,7 +62,7 @@ The first time you call this function from within a plugin, the pointer passed w
 
 The struct contains the file descriptor for the halfShell server, so any calls that send data to halfShell will fail if the struct was not stored in the `onPluginStart` event.
 
-Example `onPluginStart` event:
+### Example `onPluginStart` event:
 ```
 void onPluginStart(hmHandle &handle, hmGlobal *global)
 {
@@ -76,7 +76,7 @@ void onPluginStart(hmHandle &handle, hmGlobal *global)
 ```
 The `hmHandle::pluginInfo()` function is required to be inside the `onPluginStart` event or the plugin will fail to load.
 
-Now to recall and use some of the data:
+### Now to recall and use some of the data:
 ```
 int onPlayerJoin(hmHandle &handle, smatch args)
 {
@@ -101,7 +101,7 @@ Each plugin is tied to an `hmHandle` object. Everything about the plugin is held
 
 `void hmHandle::unload()` Used internally by halfMod to unload the plugin. Using this inside of a plugin will likely break everything.
 
-For standalone programs using the halfMod API, see `plugininfo.cpp`.
+### For standalone programs using the halfMod API, see `plugininfo.cpp`.
 
 `std::string hmHandle::getAPI()` Returns the halfMod API version used to compile the plugin. This is initialized inside the `hmHandle::pluginInfo()` function.
 
@@ -124,7 +124,7 @@ Returns the total number of events hooked by the plugin or `-1` on error.
 ```
 int hmHandle::regAdminCmd(std::string command,std::string function,int flags,std::string description = "")
 ```
-Registers a command of the name `function`, not a pointer to the function, but just the name of it.  
+### Registers a command of the name `function`, not a pointer to the function, but just the name of it.  
 
 `command` is the command name used to call `function`.  
 `function` is the name of the function to be called. This function is always an int.  
@@ -132,7 +132,7 @@ Registers a command of the name `function`, not a pointer to the function, but j
 `description` is optional and is displayed in the output of the `hm_info` command.  
 Returns the total number of commands registered by the plugin or `-1` on error.
 
-Syntax for the command's function:
+### Syntax for the command's function:
 ```
 int comFunc(hmHandle &handle,std::string client,std::string args[],int argc)
 ```
