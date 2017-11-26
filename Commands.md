@@ -25,9 +25,9 @@ Command | Flag | Description
 Command | Flag | Description
 :--- | :---: | :---:
 `hm_ban <target> [minutes] [reason]` | FLAG_BAN (b) | Ban player(s) for `minutes` minutes with `reason`. If `minutes` is empty or `0`, the ban is permanent.
-`hm_banip <target|ip> [minutes] [reason]` | FLAG_BAN (b) | IP ban player(s) or IP for `minutes` minutes with `reason`. If `minutes` is empty or `0`, the ban is permanent.
+`hm_banip <target\|ip> [minutes] [reason]` | FLAG_BAN (b) | IP ban player(s) or IP for `minutes` minutes with `reason`. If `minutes` is empty or `0`, the ban is permanent.
 `hm_unban <player>` | FLAG\_BAN (b) or FLAG\_UNBAN (u) | Lift a ban on a player's name. Always succeeds even if player is not banned.
-`hm_unbanip <player|IP>` | FLAG\_BAN (b) or FLAG\_UNBAN (u) | Lift a ban on a player's name or an IP. When using an IP always succeeds even if IP is not banned. Fails when using a player's name if they have never connected to the server. Otherwise still succeeds even if they are not banned.
+`hm_unbanip <player\|IP>` | FLAG\_BAN (b) or FLAG\_UNBAN (u) | Lift a ban on a player's name or an IP. When using an IP always succeeds even if IP is not banned. Fails when using a player's name if they have never connected to the server. Otherwise still succeeds even if they are not banned.
 `hm_kick <target> [reason]` | FLAG_KICK (k) | Kick player(s) from the server.
 `hm_op <target>` | FLAG_OPER (o) | Grant operator status for either player(s) or a specific player name.
 `hm_deop <target>` | FLAG_OPER (o) | Revoke operator status for either player(s) or a specific player name.
@@ -82,9 +82,9 @@ Command | Flag | Description
 `hm_statbar on|off` | FLAG_CHAT (h) | Enable/Disable the statbar.
 `hm_statbar timer <N>` | FLAG_CHAT (h) | Set the amount of seconds to wait between updates.
 `hm_statbar displayteam [color]` | FLAG_CHAT (h) | Define a team to display the statbar for. Empty team will display to everyone.
-`hm_statbar displaytype <graph|list>` | FLAG_CHAT (h) | Set the display type to either graph or list. Graph can only display one stat while list can have many.
-`hm_statbar addstat <totalmemory|usedmemory|freememory|halfmodmemory|minecraftmemory|totalcpu|halfmodcpu|minecraftcpu|uptime>` | FLAG_CHAT (h) | Add a stat to be displayed.
-`hm_statbar removestat <totalmemory|usedmemory|freememory|halfmodmemory|minecraftmemory|totalcpu|halfmodcpu|minecraftcpu|uptime>` | FLAG_CHAT (h) | Remove a stat from being displayed.
+`hm_statbar displaytype <graph\|list>` | FLAG_CHAT (h) | Set the display type to either graph or list. Graph can only display one stat while list can have many.
+`hm_statbar addstat <totalmemory\|usedmemory\|freememory\|halfmodmemory\|minecraftmemory\|totalcpu\|halfmodcpu\|minecraftcpu\|uptime>` | FLAG_CHAT (h) | Add a stat to be displayed.
+`hm_statbar removestat <totalmemory\|usedmemory\|freememory\|halfmodmemory\|minecraftmemory\|totalcpu\|halfmodcpu\|minecraftcpu\|uptime>` | FLAG_CHAT (h) | Remove a stat from being displayed.
 
 # telepearl
 Command | Flag | Description
