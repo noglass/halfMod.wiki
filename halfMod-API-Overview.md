@@ -198,7 +198,7 @@ Always succeeds even if the command did not exist.
 
 Returns the total number of commands registered by the plugin.
 
-### Syntax for a command's function (both admin and console commands use the same syntax):
+**Syntax for a command's function (both admin and console commands use the same syntax):**
 ```
 int comFunc(hmHandle &handle,std::string client,std::string args[],int argc)
 ```
@@ -234,7 +234,7 @@ Always succeeds even if the hook did not exist.
 
 Returns the total number of hooks registered by the plugin.
 
-### Syntax for a hook's function:
+**Syntax for a hook's function:**
 ```
 int hookFunc(hmHandle &handle,hmHook hook,std::smatch)
 ```
@@ -281,7 +281,7 @@ Set all timers with `name` to run their function on the next tick.
 
 Returns the total number of timers set to trigger.
 
-## Syntax for a timer's function:
+**Syntax for a timer's function:**
 ```
 int timerFunc(hmHandle &handle,std::string args)
 ```
