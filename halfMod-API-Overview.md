@@ -94,7 +94,7 @@ The only thing we needed to `recallGlobal()` for was to get the total number of 
 
 Each plugin is tied to an `hmHandle` object. Everything about the plugin is held inside of it. This is how you will register commands, hook regex patterns, create timers, and basically everything else the plugin does.
 
-## Constuctors
+## Constructors
 ```
 hmHandle::hmHandle()
 ```
