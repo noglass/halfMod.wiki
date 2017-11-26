@@ -77,7 +77,7 @@ void onPluginStart(hmHandle &handle, hmGlobal *global)
 ```
 The `hmHandle::pluginInfo()` function is required to be inside the `onPluginStart` event or the plugin will fail to load.
 
-### Now to recall and use some of the data:
+**Now to recall and use some of the data:**
 ```
 int onPlayerJoin(hmHandle &handle, smatch args)
 {
