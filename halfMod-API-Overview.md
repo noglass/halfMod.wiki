@@ -1,5 +1,4 @@
 This page aims to be a complete reference for the halfMod API.
-ustes name
 # Events
 
 Events are functions in a plugin that are called from halfMod when a server output line triggers them.
