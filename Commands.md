@@ -79,7 +79,7 @@ Command | Flag | Description
 # statbar
 Command | Flag | Description
 :--- | :---: | :---:
-`hm_statbar on|off` | FLAG_CHAT (h) | Enable/Disable the statbar.
+`hm_statbar on\|off` | FLAG_CHAT (h) | Enable/Disable the statbar.
 `hm_statbar timer <N>` | FLAG_CHAT (h) | Set the amount of seconds to wait between updates.
 `hm_statbar displayteam [color]` | FLAG_CHAT (h) | Define a team to display the statbar for. Empty team will display to everyone.
 `hm_statbar displaytype <graph\|list>` | FLAG_CHAT (h) | Set the display type to either graph or list. Graph can only display one stat while list can have many.
