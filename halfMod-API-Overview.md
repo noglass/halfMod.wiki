@@ -103,7 +103,7 @@ Used internally by halfMod.
 ```
 hmHandle::hmHandle(std::string,hmGlobal*)
 ```
-Used internally by halfMod.
+Used internally by halfMod. Calls `hmHandle::load()`.
 
 ## hmHandle::load()
 ```
@@ -117,7 +117,9 @@ void hmHandle::unload()
 ```
 Used internally by halfMod to unload the plugin. Using this inside of a plugin will likely break everything.
 
-### For standalone programs using the halfMod API, see `plugininfo.cpp`.
+All of these constructors and load, unload functions should only be used in standalone programs.
+
+**For standalone programs using the halfMod API, see `plugininfo.cpp`.**
 
 ## hmHandle::getAPI()
 ```
