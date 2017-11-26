@@ -3,7 +3,6 @@ All commands that begin with `hm_` can be run from chat by replacing the `hm_` w
 For example, to run the command `hm_info player` in chat, type: `!info player`.
 
 # Internal halfMod Commands
-
 Command | Flag | Description
 :--- | :---: | :---:
 `hm` | null | Various plugin handling commands. Can only be run from the halfMod console or through `hm_rcon`.
@@ -23,148 +22,71 @@ Command | Flag | Description
 `hm_version` | none | Print various version info.
 
 # admincmds
-
-* `hm_ban <target> [minutes] [reason]`
-
-    Ban player(s) for `minutes` minutes with `reason`. If `minutes` is empty or `0`, the ban is permanent.
-* `hm_banip <target|ip> [minutes] [reason]`
-
-    IP ban player(s) or IP for `minutes` minutes with `reason`. If `minutes` is empty or `0`, the ban is permanent.
-* `hm_unban <player>`
-
-    Lift a ban on a player's name. Always succeeds even if player is not banned.
-* `hm_unbanip <player|IP>`
-
-    Lift a ban on a player's name or an IP. When using an IP always succeeds even if IP is not banned. Fails when using a player's name if they have never connected to the server. Otherwise still succeeds even if they are not banned.
-* `hm_kick <target> [reason]`
-
-    Kick player(s) from the server.
-* `hm_op <target>`
-
-    Grant operator status for either player(s) or a specific player name.
-* `hm_deop <target>`
-
-    Revoke operator status for either player(s) or a specific player name.
-* `hm_timeadd <time>`
-
-    Add `time` to the world time.
-* `hm_timeset <time>`
-
-    Set the day time to `time`.
-* `hm_weather <weather>`
-
-    Clear or set the weather to `weather`.
-* `hm_gamerule <gamerule> [value]`
-
-    Set `gamerule` to `value` or view the current value of `gamerule`.
-* `hm_gamemode <mode> [target]`
-
-    Set your own or another's gamemode.
-* `hm_tphere <target>`
-
-    Teleport player(s) to yourself.
-* `hm_noclip [target]`
-
-   Toggle noclip on yourself or player(s).
-* `hm_drought`
-
-    Enable/Disable an eternal drought.
-* `hm_flood`
-
-    Enable/Disable an eternal flood.
-* `hm_smite <target>`
-
-    Strike down player(s) with lightning.
-* `hm_rocket <target>`
-
-    Launch player(s) into the air like a firework.
-* `hm_slay <target>`
-
-    Kill player(s).
-* `hm_explode <target>`
-
-    Kill player(s) with an explosion.
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_ban <target> [minutes] [reason]` | FLAG_BAN (b) | Ban player(s) for `minutes` minutes with `reason`. If `minutes` is empty or `0`, the ban is permanent.
+`hm_banip <target|ip> [minutes] [reason]` | FLAG_BAN (b) | IP ban player(s) or IP for `minutes` minutes with `reason`. If `minutes` is empty or `0`, the ban is permanent.
+`hm_unban <player>` | FLAG\_BAN (b) or FLAG\_UNBAN (u) | Lift a ban on a player's name. Always succeeds even if player is not banned.
+`hm_unbanip <player|IP>` | FLAG\_BAN (b) or FLAG\_UNBAN (u) | Lift a ban on a player's name or an IP. When using an IP always succeeds even if IP is not banned. Fails when using a player's name if they have never connected to the server. Otherwise still succeeds even if they are not banned.
+`hm_kick <target> [reason]` | FLAG_KICK (k) | Kick player(s) from the server.
+`hm_op <target>` | FLAG_OPER (o) | Grant operator status for either player(s) or a specific player name.
+`hm_deop <target>` | FLAG_OPER (o) | Revoke operator status for either player(s) or a specific player name.
+`hm_timeadd <time>` | FLAG_TIME (t) | Add `time` to the world time.
+`hm_timeset <time>` | FLAG_TIME (t) | Set the day time to `time`.
+`hm_weather <weather>` | FLAG_WEATHER (y) | Clear or set the weather to `weather`.
+`hm_gamerule <gamerule> [value]` | FLAG_CVAR (h) | Set `gamerule` to `value` or view the current value of `gamerule`.
+`hm_gamemode <mode> [target]` | FLAG_GAMEMODE (m) | Set your own or another's gamemode.
+`hm_tphere <target>` | FLAG_ADMIN (a) | Teleport player(s) to yourself.
+`hm_noclip [target]` | FLAG_ADMIN (a) | Toggle noclip on yourself or player(s).
+`hm_drought` | FLAG_WEATHER (y) | Enable/Disable an eternal drought.
+`hm_flood` | FLAG_WEATHER (y) | Enable/Disable an eternal flood.
+`hm_smite <target>` | FLAG_SLAY (s) | Strike down player(s) with lightning.
+`hm_rocket <target>` | FLAG_SLAY (s) | Launch player(s) into the air like a firework.
+`hm_slay <target>` | FLAG_SLAY (s) | Kill player(s).
+`hm_explode <target>` | FLAG_SLAY (s) | Kill player(s) with an explosion.
 
 # baseplayerinfo
-
-* `hm_seen <player>`
-
-    Displays, to the entire server, how long it has been since a player was online. If `player` is online, displays how long they have been online.
-* `hm_timetillday`
-
-    Displays, to the entire server, how long until the sun will rise if it is night time. If it is day time, displays how much time is left in the day.
-* `hm_whereami`
-
-   Displays your current coordinates to the entire server.
-* `hm_whois <target>`
-
-    Displays, privately, everything halfMod knows about the player(s).
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_seen <player>` | none | Displays, to the entire server, how long it has been since a player was online. If `player` is online, displays how long they have been online.
+`hm_timetillday` | none | Displays, to the entire server, how long until the sun will rise if it is night time. If it is day time, displays how much time is left in the day.
+`hm_whereami` | none | Displays your current coordinates to the entire server.
+`hm_whois <target>` | FLAG_ADMIN (a) | Displays, privately, everything halfMod knows about the player(s).
 
 # enderbow
-
-* `hm_enderbow`
-
-    Enable/Disable ender bows.
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_enderbow` | FLAG_CVAR (h) | Enable/Disable ender bows.
 
 # mailbox
-
-* `hm_message <player> <message ...>`
-
-    Leave a message for `player`.
-* `hm_sendchest <player> [message ...]`
-
-    Stand on top of a chest to seal and mail its contents to `player`.
-* `hm_senditem <player> [message ...]`
-
-    Throw an item on the ground and send it to a player.
-* `hm_sendxp <player> <XP> [message ...]`
-
-    Send `XP` experience levels to `player`. `XP` must be valid, and you must have enough to send. XP will be sent as actual XP points instead of levels. The exact amount of XP points you lost will be given to `player`.
-* `hm_mailbox`
-
-    Check your mailbox.
-* `hm_mb_open <N>`
-
-    Open the `N`th item in your mailbox.
-* `hm_mb_accept <N>`
-
-    Accept the attachment from the `N`th item in your mailbox.
-* `hm_mb_return <N> [message ...]`
-
-    Return the attachment from the `N`th item in your mailbox to the original sender with an optional message.
-* `hm_mb_delete <N>`
-
-    Delete the `N`th item in your mailbox. You will lose any unclaimed attachments.
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_message <player> <message ...>` | none | Leave a message for `player`.
+`hm_sendchest <player> [message ...]` | none | Stand on top of a chest to seal and mail its contents to `player`.
+`hm_senditem <player> [message ...]` | none | Throw an item on the ground and send it to a player.
+`hm_sendxp <player> <XP> [message ...]` | none | Send `XP` experience levels to `player`. `XP` must be valid, and you must have enough to send. XP will be sent as actual XP points instead of levels. The exact amount of XP points you lost will be given to `player`.
+`hm_mailbox` | none | Check your mailbox.
+`hm_mb_open <N>` | none | Open the `N`th item in your mailbox.
+`hm_mb_accept <N>` | none | Accept the attachment from the `N`th item in your mailbox.
+`hm_mb_return <N> [message ...]` | none | Return the attachment from the `N`th item in your mailbox to the original sender with an optional message.
+`hm_mb_delete <N>` | none | Delete the `N`th item in your mailbox. You will lose any unclaimed attachments.
 
 # reservedslots
-
-* `hm_reservedslots <slots>`
-
-    Set the number of slots to keep reserved to `slots`. Default is `1`.
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_reservedslots <slots>` | FLAG_CVAR (h) | Set the number of slots to keep reserved to `slots`. Default is `1`.
 
 # statbar
-
-* `hm_statbar on|off`
-
-    Enable/Disable the statbar.
-* `hm_statbar timer <N>`
-
-    Set the amount of seconds to wait between updates.
-* `hm_statbar displayteam [color]`
-
-    Define a team to display the statbar for. Empty team will display to everyone.
-* `hm_statbar displaytype <graph|list>`
-
-    Set the display type to either graph or list. Graph can only display one stat while list can have many.
-* `hm_statbar addstat <totalmemory|usedmemory|freememory|halfmodmemory|minecraftmemory|totalcpu|halfmodcpu|minecraftcpu|uptime>`
-
-    Add a stat to be displayed.
-* `hm_statbar removestat <totalmemory|usedmemory|freememory|halfmodmemory|minecraftmemory|totalcpu|halfmodcpu|minecraftcpu|uptime>`
-
-    Remove a stat from being displayed.
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_statbar on|off` | FLAG_CHAT (h) | Enable/Disable the statbar.
+`hm_statbar timer <N>` | FLAG_CHAT (h) | Set the amount of seconds to wait between updates.
+`hm_statbar displayteam [color]` | FLAG_CHAT (h) | Define a team to display the statbar for. Empty team will display to everyone.
+`hm_statbar displaytype <graph|list>` | FLAG_CHAT (h) | Set the display type to either graph or list. Graph can only display one stat while list can have many.
+`hm_statbar addstat <totalmemory|usedmemory|freememory|halfmodmemory|minecraftmemory|totalcpu|halfmodcpu|minecraftcpu|uptime>` | FLAG_CHAT (h) | Add a stat to be displayed.
+`hm_statbar removestat <totalmemory|usedmemory|freememory|halfmodmemory|minecraftmemory|totalcpu|halfmodcpu|minecraftcpu|uptime>` | FLAG_CHAT (h) | Remove a stat from being displayed.
 
 # telepearl
-
-* `hm_telepearl [player]`
-
-    Set the player that your enderpearls will summon. Empty `player` will disable the telepearl for you so your pearls will work like normal.
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_telepearl [player]` | FLAG_SLAY (s) | Set the player that your enderpearls will summon. Empty `player` will disable the telepearl for you so your pearls will work like normal.
