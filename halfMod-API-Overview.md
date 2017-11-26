@@ -71,7 +71,7 @@ void onPluginStart(hmHandle &handle, hmGlobal *global)
                       "nigel",
                       "Storing the hmGlobal struct for future use!"
                       "v0.0.1",
-                      "http://harrison.ford.justca.me/to/recall/his/struct");
+                      "http://arnold.schwarzeneggar.justca.me/to/recall/his/struct");
 }
 ```
 The `hmHandle::pluginInfo()` function is required to be inside the `onPluginStart` event or the plugin will fail to load.
