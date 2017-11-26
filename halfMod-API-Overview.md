@@ -139,6 +139,13 @@ std::string hmHandle::getPath()
 ```
 Returns the full path to the plugin file.
 
+## hmHandle::getPlugin()
+```
+std::string hmHandle::getPlugin()
+```
+Returns the name of the plugin. Used in `hm plugin` calls.  
+It is effectively the name of the plugin without the path or extension.
+
 ## hmHandle::pluginInfo()
 ```
 void hmHandle::pluginInfo(std::string name,std::string author,std::string description,std::string version,std::string url)
