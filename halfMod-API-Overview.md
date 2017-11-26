@@ -10,6 +10,7 @@ The arguments passed to every event are the same. The first argument is the `hmH
 ### Full list of built in events:
 
 Event | Description | `smatch` Arguments
+ :--- | :---: | :---
 int onPlayerConnect(hmHandle&,smatch); | Called when a player connects | 1 = player name, 2 = ip, 3 = port
 int onPlayerAuth(hmHandle&,smatch); | Called when a player is authorized | 1 = Auth #, 2 = player name, 3 = uuid
 int onPlayerJoin(hmHandle&,smatch); | Called when a player has fully joined the server | 1 = player name
@@ -32,6 +33,7 @@ int onHShellDisconnect(hmHandle&,smatch); | Called when halfMod has disconnected
 ### There are two exceptions to the events:
 
 Event | Description
+ :--- | :---
 void onPluginStart(hmHandle&,hmGlobal*); | Called on plugin load
 void onPluginEnd(hmHandle&); | Called on plugin unload
 ```
