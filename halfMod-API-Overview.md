@@ -53,6 +53,7 @@ void onPluginStart(hmHandle&,hmGlobal*);       // Called on plugin load
 void onPluginEnd(hmHandle&);                   // Called on plugin unload
 ```
 The `hmGlobal` struct is passed as a pointer to the `onPluginStart` event. This is the only place a plugin can obtain this info. It is very important that you always pass this struct to the `recallGlobal(hmGlobal*)` function from within this event.
+### recallGlobal
 ```
 hmGlobal *recallGlobal(hmGlobal *global);
 ```
@@ -105,12 +106,14 @@ Each plugin is tied to an `hmHandle` object. Everything about the plugin is held
 
 `std::string hmHandle::getAPI()` Returns the halfMod API version used to compile the plugin. This is initialized inside the `hmHandle::pluginInfo()` function.
 
+### hmHandle::pluginInfo
 ```
 void hmHandle::pluginInfo(std::string name,std::string author,std::string description,std::string version,std::string url)
 ```
 This function defines the plugin information.  
 **It must be called from within the `onPluginStart` event or the plugin will fail to load!!**
 
+### hmHandle::getInfo
 ```
 hmInfo hmHandle::getInfo()
 ```
@@ -122,10 +125,11 @@ int hmHandle::hookEvent(int event,std::string function)
 Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default. Event ID's can be found inside `./src/api/halfmod.h`. `function` is the name of the function defined within the plugin.  
 Returns the total number of events hooked by the plugin or `-1` on error.
 
+### hmHandle::regAdminCmd
 ```
 int hmHandle::regAdminCmd(std::string command,std::string function,int flags,std::string description = "")
 ```
-### Registers an admin command of the name `function`, not a pointer to the function, but just the name of it.  
+Registers an admin command of the name `function`, not a pointer to the function, but just the name of it.  
 
 `command` is the command name used to call `function`.  
 `function` is the name of the function to be called. This function is always an int.  
@@ -133,20 +137,22 @@ int hmHandle::regAdminCmd(std::string command,std::string function,int flags,std
 `description` is optional and is displayed in the output of the `hm_info` command.  
 Returns the total number of commands registered by the plugin or `-1` on error.
 
+### hmHandle::regConsoleCmd
 ```
 int hmHandle::regConsoleCmd(std::string command,std::string function,std::string description = "")
 ```
-### Registers a user command of the name `function`, not a pointer to the function, but just the name of it.  
+Registers a user command of the name `function`, not a pointer to the function, but just the name of it.  
 
 `command` is the command name used to call `function`.  
 `function` is the name of the function to be called. This function is always an int.  
 `description` is optional and is displayed in the output of the `hm_info` command.  
 Returns the total number of commands registered by the plugin or `-1` on error.
 
+### hmHandle::unregCmd
 ```
-int unregCmd(std::string command)
+int hmHandle::unregCmd(std::string command)
 ```
-### Removes a command that was strictly registered by the plugin, works for both user and admin commands.
+Removes a command that was strictly registered by the plugin, works for both user and admin commands.
 
 `command` is the name of the command.  
 Always succeeds even if the command did not exist.  
@@ -163,19 +169,23 @@ int comFunc(hmHandle &handle,std::string client,std::string args[],int argc)
 Returning non-0 halts further processing of the server line. Useful for chat messages so they don't trigger `onPlayerText` events as well, unless that's what you want to do.  
 In the event that multiple commands have been registered with the same name, the first one found is the only one that will trigger.
 
+### hmHandle::hookPattern
 ```
 int hmHandle::hookPattern(std::string name,std::string pattern,std::string function)
 ```
-### Hook a regex pattern to trigger a function.
+Hook a regex pattern to trigger a function.
+
 `name` is a name you can specify to later reference this hook.  
 `pattern` is the regex pattern.  
 `function` is the name of the function to be called when a line matches `pattern`.  
 Returns the total number of hooks registered by the plugin or `-1` on error.
 
+### hmHandle::unhookPattern
 ```
-int unhookPattern(std::string name)
+int hmHandle::unhookPattern(std::string name)
 ```
-### Removes a hook.
+Removes a hook.
+
 `name` is the name used when creating the hook.  
 Always succeeds even if the hook did not exist.  
 Returns the total number of hooks registered by the plugin.
