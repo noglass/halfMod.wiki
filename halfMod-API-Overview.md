@@ -53,7 +53,7 @@ void onPluginStart(hmHandle&,hmGlobal*);       // Called on plugin load
 void onPluginEnd(hmHandle&);                   // Called on plugin unload
 ```
 The `hmGlobal` struct is passed as a pointer to the `onPluginStart` event. This is the only place a plugin can obtain this info. It is very important that you always pass this struct to the `recallGlobal(hmGlobal*)` function from within this event.
-## recallGlobal
+## recallGlobal()
 ```
 hmGlobal *recallGlobal(hmGlobal *global);
 ```
@@ -94,38 +94,58 @@ The only thing we needed to `recallGlobal()` for was to get the total number of 
 
 Each plugin is tied to an `hmHandle` object. Everything about the plugin is held inside of it. This is how you will register commands, hook regex patterns, create timers, and basically everything else the plugin does.
 
-`hmHandle::hmHandle()` Constructor is used internally by halfMod.
+## Constuctors
+```
+hmHandle::hmHandle()
+```
+Used internally by halfMod.
 
-`hmHandle::hmHandle(std::string,hmGlobal*)` Constructor is used internally by halfMod.
+```
+hmHandle::hmHandle(std::string,hmGlobal*)
+```
+Used internally by halfMod.
 
-`void hmHandle::load(std::string,hmGlobal*)` Used internally by halfMod to load the plugin. Using this inside of a plugin will likely break everything.
+## hmHandle::load()
+```
+void hmHandle::load(std::string,hmGlobal*)
+```
+Used internally by halfMod to load the plugin. Using this inside of a plugin will likely break everything.
 
-`void hmHandle::unload()` Used internally by halfMod to unload the plugin. Using this inside of a plugin will likely break everything.
+## hmHandle::unload()
+```
+void hmHandle::unload()
+```
+Used internally by halfMod to unload the plugin. Using this inside of a plugin will likely break everything.
 
 ### For standalone programs using the halfMod API, see `plugininfo.cpp`.
 
-`std::string hmHandle::getAPI()` Returns the halfMod API version used to compile the plugin. This is initialized inside the `hmHandle::pluginInfo()` function.
+## hmHandle::getAPI()
+```
+std::string hmHandle::getAPI()
+```
+Returns the halfMod API version used to compile the plugin. This is initialized inside the `hmHandle::pluginInfo()` function.
 
-## hmHandle::pluginInfo
+## hmHandle::pluginInfo()
 ```
 void hmHandle::pluginInfo(std::string name,std::string author,std::string description,std::string version,std::string url)
 ```
 This function defines the plugin information.  
 **It must be called from within the `onPluginStart` event or the plugin will fail to load!!**
 
-## hmHandle::getInfo
+## hmHandle::getInfo()
 ```
 hmInfo hmHandle::getInfo()
 ```
 Used internally by halfMod to obtain the hmInfo struct that was defined by the `hmHandle::pluginInfo()` function.
 
+## hmHandle::hookEvent()
 ```
 int hmHandle::hookEvent(int event,std::string function)
 ```
 Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default. Event ID's can be found inside `./src/api/halfmod.h`. `function` is the name of the function defined within the plugin.  
 Returns the total number of events hooked by the plugin or `-1` on error.
 
-## hmHandle::regAdminCmd
+## hmHandle::regAdminCmd()
 ```
 int hmHandle::regAdminCmd(std::string command,std::string function,int flags,std::string description = "")
 ```
@@ -137,7 +157,7 @@ Registers an admin command of the name `function`, not a pointer to the function
 `description` is optional and is displayed in the output of the `hm_info` command.  
 Returns the total number of commands registered by the plugin or `-1` on error.
 
-## hmHandle::regConsoleCmd
+## hmHandle::regConsoleCmd()
 ```
 int hmHandle::regConsoleCmd(std::string command,std::string function,std::string description = "")
 ```
@@ -148,7 +168,7 @@ Registers a user command of the name `function`, not a pointer to the function, 
 `description` is optional and is displayed in the output of the `hm_info` command.  
 Returns the total number of commands registered by the plugin or `-1` on error.
 
-## hmHandle::unregCmd
+## hmHandle::unregCmd()
 ```
 int hmHandle::unregCmd(std::string command)
 ```
@@ -169,7 +189,7 @@ int comFunc(hmHandle &handle,std::string client,std::string args[],int argc)
 Returning non-0 halts further processing of the server line. Useful for chat messages so they don't trigger `onPlayerText` events as well, unless that's what you want to do.  
 In the event that multiple commands have been registered with the same name, the first one found is the only one that will trigger.
 
-## hmHandle::hookPattern
+## hmHandle::hookPattern()
 ```
 int hmHandle::hookPattern(std::string name,std::string pattern,std::string function)
 ```
@@ -180,7 +200,7 @@ Hook a regex pattern to trigger a function.
 `function` is the name of the function to be called when a line matches `pattern`.  
 Returns the total number of hooks registered by the plugin or `-1` on error.
 
-## hmHandle::unhookPattern
+## hmHandle::unhookPattern()
 ```
 int hmHandle::unhookPattern(std::string name)
 ```
