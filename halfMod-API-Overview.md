@@ -247,7 +247,7 @@ Returning non-0 will halt halfMod's processing of this line. You should always r
 
 You can close the hook from within the function with `handle.unhookPattern(hook.name);`.
 
-## hmHandle::creatTimer()
+## hmHandle::createTimer()
 ```
 int hmHandle::createTimer(std::string name,std::time_t interval,std::string function,std::string args = "")
 ```
