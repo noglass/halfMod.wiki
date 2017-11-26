@@ -63,7 +63,7 @@ The first time you call this function from within a plugin, the pointer passed w
 
 The struct contains the file descriptor for the halfShell server, so any calls that send data to halfShell will fail if the struct was not stored in the `onPluginStart` event.
 
-### Example `onPluginStart` event:
+**Example `onPluginStart` event:**
 ```
 void onPluginStart(hmHandle &handle, hmGlobal *global)
 {
@@ -121,11 +121,23 @@ All of these constructors and load, unload functions should only be used in stan
 
 **For standalone programs using the halfMod API, see `plugininfo.cpp`.**
 
+## hmHandle::isLoaded()
+```
+bool hmHandle::isLoaded()
+```
+Returns true only if the plugin is loaded.
+
 ## hmHandle::getAPI()
 ```
 std::string hmHandle::getAPI()
 ```
 Returns the halfMod API version used to compile the plugin. This is initialized inside the `hmHandle::pluginInfo()` function.
+
+## hmHandle::getPath()
+```
+std::string hmHandle::getPath()
+```
+Returns the full path to the plugin file.
 
 ## hmHandle::pluginInfo()
 ```
@@ -138,13 +150,16 @@ This function defines the plugin information.
 ```
 hmInfo hmHandle::getInfo()
 ```
-Used internally by halfMod to obtain the hmInfo struct that was defined by the `hmHandle::pluginInfo()` function.
+Used internally by halfMod.  
+
+Returns the hmInfo struct that was defined by the `hmHandle::pluginInfo()` function.
 
 ## hmHandle::hookEvent()
 ```
 int hmHandle::hookEvent(int event,std::string function)
 ```
 Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default. Event ID's can be found inside `./src/api/halfmod.h`. `function` is the name of the function defined within the plugin.  
+
 Returns the total number of events hooked by the plugin or `-1` on error.
 
 ## hmHandle::regAdminCmd()
@@ -157,6 +172,7 @@ Registers an admin command of the name `function`, not a pointer to the function
 `function` is the name of the function to be called. This function is always an int.  
 `flags` is the access level a player is required to have to be able to use the command.  
 `description` is optional and is displayed in the output of the `hm_info` command.  
+
 Returns the total number of commands registered by the plugin or `-1` on error.
 
 ## hmHandle::regConsoleCmd()
@@ -168,26 +184,30 @@ Registers a user command of the name `function`, not a pointer to the function, 
 `command` is the command name used to call `function`.  
 `function` is the name of the function to be called. This function is always an int.  
 `description` is optional and is displayed in the output of the `hm_info` command.  
+
 Returns the total number of commands registered by the plugin or `-1` on error.
 
 ## hmHandle::unregCmd()
 ```
 int hmHandle::unregCmd(std::string command)
 ```
-Removes a command that was strictly registered by the plugin, works for both user and admin commands.
+Removes a command that was strictly registered by the plugin, works for both user and admin commands.  
+Always succeeds even if the command did not exist.  
 
 `command` is the name of the command.  
-Always succeeds even if the command did not exist.  
+
 Returns the total number of commands registered by the plugin.
 
 ### Syntax for a command's function (both admin and console commands use the same syntax):
 ```
 int comFunc(hmHandle &handle,std::string client,std::string args[],int argc)
 ```
+`comFunc` is the name of the function defined when registering the command.  
 `handle` is this plugin.  
 `client` is the name of the player that ran the command.  
 `args` is filled with the arguments passed to the command. `args[0]` will always be the command name.  
 `argc` is the size of `args`.  
+
 Returning non-0 halts further processing of the server line. Useful for chat messages so they don't trigger `onPlayerText` events as well, unless that's what you want to do.  
 In the event that multiple commands have been registered with the same name, the first one found is the only one that will trigger.
 
@@ -200,27 +220,100 @@ Hook a regex pattern to trigger a function.
 `name` is a name you can specify to later reference this hook.  
 `pattern` is the regex pattern.  
 `function` is the name of the function to be called when a line matches `pattern`.  
+
 Returns the total number of hooks registered by the plugin or `-1` on error.
 
 ## hmHandle::unhookPattern()
 ```
 int hmHandle::unhookPattern(std::string name)
 ```
-Removes a hook.
+Removes a hook.  
+Always succeeds even if the hook did not exist.  
 
 `name` is the name used when creating the hook.  
-Always succeeds even if the hook did not exist.  
+
 Returns the total number of hooks registered by the plugin.
 
 ### Syntax for a hook's function:
 ```
 int hookFunc(hmHandle &handle,hmHook hook,std::smatch)
 ```
+`hookFunc` is the name of the function defined when hooking the pattern.  
 `handle` is this plugin.  
 `smatch` is the match list generated by the regex pattern.  
 `hook` is the `hmHook` struct containing this hooks `name`, `ptrn`, and function pointer.  
+
 Returning non-0 will halt halfMod's processing of this line. You should always return non-0 when the data obtained was requested and nothing else _should_ need this data. If something else needs the same data, it should request for it itself. It is a good habit to open the hook when requesting data, and closing the hook inside the hook's function.  
+
 You can close the hook from within the function with `handle.unhookPattern(hook.name);`.
+
+## hmHandle::creatTimer()
+```
+int hmHandle::createTimer(std::string name,std::time_t interval,std::string function,std::string args = "")
+```
+Create a timer.  
+
+`name` is the name of this timer for future reference.  
+`interval` is an amount of seconds before this timer will trigger.  
+`function` is the name of the function to call when `interval` seconds have passed.  
+`args` is an optional string to pass to the function.  
+
+Returns the total number of timers registered by this plugin or `-1` on error.
+
+## hmHandle::killTimer()
+```
+int hmHandle::killTimer(std::string name)
+```
+Kill a timer registered by this plugin.  
+Always succeeds even if the timer did not exist.  
+
+`name` is the name assigned in `hmHandle::createTimer()`  
+
+Returns the total number of timers registered by this plugin.
+
+## hmHandle::triggerTimer()
+```
+int hmHandle::triggerTimer(std::string name)
+```
+Set all timers with `name` to run their function on the next tick.  
+
+`name` is the name assigned in `hmHandle::createTimer()`  
+
+Returns the total number of timers set to trigger.
+
+## Syntax for a timer's function:
+```
+int timerFunc(hmHandle &handle,std::string args)
+```
+`timerFunc` is the name of the function defined when creating the timer.  
+`handle` is this plugin.  
+`args` is the same string passed when creating the timer.  
+
+Returning `0` will make this timer loop. Returning non-0 will stop the plugin.
+
+## hmHandle::findCmd()
+```
+hmCommand hmHandle::findCmd(std::string command)
+```
+Returns a copy of the hmCommand struct containing `command`. If `command` does not exist then an empty struct is returned.
+
+## hmHandle::findHook()
+```
+hmHook hmHandle::findHook(std::string name)
+```
+Returns a copy of the hmHook struct by name. If no hook exists by the name of `name` then an empty struct is returned.
+
+## hmHandle::findEvent()
+```
+hmEvent hmHandle::findEvent(int event)
+```
+Returns a copy of the hmEvent struct that is associated with `event`. If no event exists for `event` then an empty struct is returned.
+
+## hmHandle::findTimer()
+```
+hmTimer hmHandle::findTimer(std::string name)
+```
+Returns a copy of the hmTimer struct by name. If no timer exists by the name of `name` then an empty struct is returned.
 
 # More coming soon...
 This might just take longer than actually writing the API did...
