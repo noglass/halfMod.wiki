@@ -681,7 +681,7 @@ Identifier | Purpose | Example
 `%r` | Evaluates into one random player. | `%r` = any random player, can be `client`. `%r!` = any random player with the exception of `client`.
 
 **About Targets:**  
-Targets can be partial names of players, full names, IP's, UUID's, flags, or identifiers. You cannot mix any them, only one may be used.  
+Targets can be partial names of players, full names, IP's, UUID's, flags, or identifiers. You cannot mix any of them, only one may be used.  
 
 If using `FILTER_FLAGS` the target string changes slightly:  
 The string is only the alphabetical representation for each flag you wish to check: `abc` is the same as the identifier `%fabc`  
