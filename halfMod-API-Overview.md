@@ -552,15 +552,15 @@ Member | Description
 
 Output for non-admins:
 ```
-ADMIN: Kicked player PooPooHead (why ya such a poo?)
+[HM] ADMIN: Kicked player PooPooHead (why ya such a poo?)
 ```
 Output for admins:
 ```
-goots_: Kicked player PooPooHead (why ya such a poo?)
+[HM] goots_: Kicked player PooPooHead (why ya such a poo?)
 ```
 Output for yourself:
 ```
-Kicked player PooPooHead (why ya such a poo?)
+[HM] Kicked player PooPooHead (why ya such a poo?)
 ```
 
 # More coming soon...
