@@ -717,7 +717,7 @@ Member | Description
 :--- | :---
 `text` | Text to output to console.
 
-## hmLog
+## hmLog()
 ```
 void hmLog(std::string data, int logType, std::string logFile)
 ```
