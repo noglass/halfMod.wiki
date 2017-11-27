@@ -663,7 +663,7 @@ Returns the total number of targets found.
 Filter | Purpose
 :--- | :---
 `FILTER_NAME` | Filter by player name.
-`FILTER_NO_SELECTOR | Do not allow `@selectors` (`@a`\|`@e`\|`@p`\|`@r`\|`@s`)
+`FILTER_NO_SELECTOR` | Do not allow `@selectors` (`@a`\|`@e`\|`@p`\|`@r`\|`@s`)
 `FILTER_IP` | Filter by player IP. `target` must perfectly match the player's IP.
 `FILTER_FLAG` | Filter by player's flags.
 `FILTER_UUID` | Filter by player UUID. `target` must perfectly match the player's UUID.
