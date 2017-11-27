@@ -563,5 +563,125 @@ Output for yourself:
 [HM] Kicked player PooPooHead (why ya such a poo?)
 ```
 
+## hmSendMessageAll()
+```
+void hmSendMessageAll(std::string message)
+```
+Sends a message to all players.
+
+Member | Description
+:--- | :---
+`message` | The message to send.
+
+## hmIsPlayerOnline()
+```
+bool hmIsPlayerOnline(std::string client)
+```
+
+Member | Description
+:--- | :---
+`client` | Name of the player in question.
+
+Returns `true` is `client` is online.  
+No need to `stripFormat()` on the client's name. This will happen internally.
+
+## hmGetPlayerInfo()
+```
+hmPlayer hmGetPlayerInfo(std::string client)
+```
+
+Member | Description
+:--- | :---
+`client` | Name of the player.
+
+Returns the entire `hmPlayer` struct for an online player.  
+Returns an empty struct is the player is offline.
+
+## hmGetPlayerData()
+```
+hmPlayer hmGetPlayerData(std::string client)
+```
+
+Member | Description
+:--- | :---
+`client` | Name of the player.
+
+Loads a player's data from their physical `./halfMod/userdata/player.dat` file. Should not be used if the player is online.
+Returns the entire `hmPlayer` struct for a player that has joined the server.
+Returns a struct with only the `name` member set if the player has never joined.
+
+## hmGetPlayerUUID()
+```
+std::string hmGetPlayerUUID(std::string client)
+```
+
+Member | Description
+:--- | :---
+`client` | Name of the player.
+
+Returns the player's UUID.
+
+## hmGetPlayerIP()
+```
+std::string hmGetPlayerIP(std::string client)
+```
+
+Member | Description
+:--- | :---
+`client` | Name of the player.
+
+Returns the player's IP.
+
+## hmGetPlayerFlags()
+```
+int hmGetPlayerFlags(std::string client)
+```
+
+Member | Description
+:--- | :---
+`client` | Name of the player.
+
+Returns the player's access flags.
+
+## hmProcessTargets()
+```
+int hmProcessTargets(std::string client, std::string target, std::vector<hmPlayer> &targList, int filter)
+```
+Generates a vector of `hmPlayer` structs, one for each player that matches the `target`.
+
+Member | Description
+:--- | :---
+`client` | The player requesting the targets.
+`target` | The string to match against all online players.
+`targList` | A vector of `hmPlayer` structs. Will be cleared then filled with all matches.
+`filter` | A list of FILTER modes OR'd together.
+
+**Filters:**
+
+Filter | Purpose
+:--- | :---
+FILTER_NAME | Filter by player name.
+FILTER_NO_SELECTOR | Do not allow `@selectors` (`@a`|`@e`|`@p`|`@r`|`@s`)
+FILTER_IP | Filter by player IP. `target` must perfectly match the player's IP.
+FILTER_FLAG | Filter by player's flags.
+FILTER_UUID | Filter by player UUID. `target` must perfectly match the player's UUID.
+FILTER_NO_EVAL | Do not evaluate `%identifiers`.
+
+**Identifiers:**
+
+Identifier | Purpose | Example
+:--- | :--- | :---:
+`%all` | Evaluates into all players | `%all`
+`%f` | Evaluates into all players with (or without) a list of flags | `%fa` = all players with `FLAG_ADMIN`. `%fabc` = all players with `FLAG_ADMIN`, `FLAG_BAN`, and `FLAG_CONFIG`. `%f!abc` = all players without `FLAG_ADMIN`, `FLAG_BAN`, and `FLAG_CONFIG`.
+`%me` | Evaluates into `client`. | `%me`
+`%r` | Evaluates into one random player. | `%r` = any random player, can be `client`. `%r!` = any random player with the exception of `client`.
+
+**About Targets:**  
+Targets can be partial names of players, full names, IP's, UUID's, flags, or identifiers. You cannot mix any them, only one may be used.  
+
+If using `FILTER_FLAGS` the target string changes slightly:  
+The string is only the alphabetical representation for each flag you wish to check: `abc` is the same as the identifier `%fabc`  
+Beginning the string with a `!` negates the targets: `!abc` is the same as the identifier `%f!abc`
+
 # More coming soon...
 This might just take longer than actually writing the API did...
