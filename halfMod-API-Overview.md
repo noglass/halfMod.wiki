@@ -39,7 +39,7 @@ void onPluginEnd(hmHandle&); | Called on plugin unload
 
 The `hmGlobal` struct is passed as a pointer to the `onPluginStart` event. This is the only place a plugin can obtain this info. It is very important that you always pass this struct to the `recallGlobal(hmGlobal*)` function from within this event.
 ## recallGlobal()
-```
+```C++
 hmGlobal *recallGlobal(hmGlobal *global);
 ```
 This is a very basic function. It was the solution to passing all needed info including players and server settings to each plugin without using any `global` variables.
@@ -49,7 +49,7 @@ The first time you call this function from within a plugin, the pointer passed w
 The struct contains the file descriptor for the halfShell server, so any calls that send data to halfShell will fail if the struct was not stored in the `onPluginStart` event.
 
 **Example `onPluginStart` event:**
-```
+```C++
 void onPluginStart(hmHandle &handle, hmGlobal *global)
 {
     recallGlobal(global);
@@ -63,7 +63,7 @@ void onPluginStart(hmHandle &handle, hmGlobal *global)
 The `hmHandle::pluginInfo()` function is required to be inside the `onPluginStart` event or the plugin will fail to load.
 
 **Now to recall and use some of the data:**
-```
+```C++
 int onPlayerJoin(hmHandle &handle, smatch args)
 {
     hmGlobal *global;
@@ -85,19 +85,19 @@ hmHandle::hmHandle()
 ```
 Used internally by halfMod.
 
-```
+```C++
 hmHandle::hmHandle(std::string,hmGlobal*)
 ```
 Used internally by halfMod. Calls `hmHandle::load()`.
 
 ## hmHandle::load()
-```
+```C++
 void hmHandle::load(std::string,hmGlobal*)
 ```
 Used internally by halfMod to load the plugin. Using this inside of a plugin will likely break everything.
 
 ## hmHandle::unload()
-```
+```C++
 void hmHandle::unload()
 ```
 Used internally by halfMod to unload the plugin. Using this inside of a plugin will likely break everything.
@@ -107,39 +107,47 @@ All of these constructors and load, unload functions should only be used in stan
 **For standalone programs using the halfMod API, see `plugininfo.cpp`.**
 
 ## hmHandle::isLoaded()
-```
+```C++
 bool hmHandle::isLoaded()
 ```
 Returns true only if the plugin is loaded.
 
 ## hmHandle::getAPI()
-```
+```C++
 std::string hmHandle::getAPI()
 ```
 Returns the halfMod API version used to compile the plugin. This is initialized inside the `hmHandle::pluginInfo()` function.
 
 ## hmHandle::getPath()
-```
+```C++
 std::string hmHandle::getPath()
 ```
 Returns the full path to the plugin file.
 
 ## hmHandle::getPlugin()
-```
+```C++
 std::string hmHandle::getPlugin()
 ```
 Returns the name of the plugin. Used in `hm plugin` calls.  
 It is effectively the name of the plugin without the path or extension.
 
 ## hmHandle::pluginInfo()
-```
+```C++
 void hmHandle::pluginInfo(std::string name,std::string author,std::string description,std::string version,std::string url)
 ```
 This function defines the plugin information.  
 **It must be called from within the `onPluginStart` event or the plugin will fail to load!!**
 
+Member | Description
+:--- | :---
+`name` | The plugin's display name.
+`author` | The name of the person who wrote the plugin.
+`description` | A brief description of the plugin.
+`version` | The version number of the plugin.
+`url` | A url to the plugin or author's page of choice.
+
 ## hmHandle::getInfo()
-```
+```C++
 hmInfo hmHandle::getInfo()
 ```
 Used internally by halfMod.  
@@ -147,15 +155,42 @@ Used internally by halfMod.
 Returns the hmInfo struct that was defined by the `hmHandle::pluginInfo()` function.
 
 ## hmHandle::hookEvent()
-```
+```C++
 int hmHandle::hookEvent(int event,std::string function)
 ```
 Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default. Event ID's can be found inside `./src/api/halfmod.h`. `function` is the name of the function defined within the plugin.  
 
+Member | Description
+:--- | :---
+`event` | The ID of the event.
+`function` | The name of the function to register.
+
+**Event IDs:**
+```C++
+#define HM_ONAUTH           1
+#define HM_ONJOIN           2
+#define HM_ONWARN           3
+#define HM_ONINFO           4
+#define HM_ONSHUTDOWN       5
+#define HM_ONDISCONNECT     6
+#define HM_ONPART           7
+#define HM_ONADVANCE        8
+#define HM_ONGOAL           9
+#define HM_ONCHALLENGE      10
+#define HM_ONACTION         11
+#define HM_ONTEXT           12
+#define HM_ONFAKETEXT       13
+#define HM_ONDEATH          14
+#define HM_ONWORLDINIT      15
+#define HM_ONCONNECT        16
+#define HM_ONHSCONNECT      17
+#define HM_ONHSDISCONNECT   18
+```
+
 Returns the total number of events hooked by the plugin or `-1` on error.
 
 ## hmHandle::regAdminCmd()
-```
+```C++
 int hmHandle::regAdminCmd(std::string command,std::string function,int flags,std::string description = "")
 ```
 Registers an admin command of the name `function`, not a pointer to the function, but just the name of it.
@@ -170,7 +205,7 @@ Member | Description
 Returns the total number of commands registered by the plugin or `-1` on error.
 
 ## hmHandle::regConsoleCmd()
-```
+```C++
 int hmHandle::regConsoleCmd(std::string command,std::string function,std::string description = "")
 ```
 Registers a user command of the name `function`, not a pointer to the function, but just the name of it.
@@ -184,7 +219,7 @@ Member | Description
 Returns the total number of commands registered by the plugin or `-1` on error.
 
 ## hmHandle::unregCmd()
-```
+```C++
 int hmHandle::unregCmd(std::string command)
 ```
 Removes a command that was strictly registered by the plugin, works for both user and admin commands.  
@@ -197,7 +232,7 @@ Member | Description
 Returns the total number of commands registered by the plugin.
 
 **Syntax for a command's function (both admin and console commands use the same syntax):**
-```
+```C++
 int comFunc(hmHandle &handle,std::string client,std::string args[],int argc)
 ```
 
@@ -213,7 +248,7 @@ Returning non-0 halts further processing of the server line. Useful for chat mes
 In the event that multiple commands have been registered with the same name, the first one found is the only one that will trigger.
 
 ## hmHandle::hookPattern()
-```
+```C++
 int hmHandle::hookPattern(std::string name,std::string pattern,std::string function)
 ```
 Hook a regex pattern to trigger a function.
@@ -227,7 +262,7 @@ Member | Description
 Returns the total number of hooks registered by the plugin or `-1` on error.
 
 ## hmHandle::unhookPattern()
-```
+```C++
 int hmHandle::unhookPattern(std::string name)
 ```
 Removes a hook.  
@@ -240,7 +275,7 @@ Member | Description
 Returns the total number of hooks registered by the plugin.
 
 **Syntax for a hook's function:**
-```
+```C++
 int hookFunc(hmHandle &handle,hmHook hook,std::smatch)
 ```
 
@@ -256,7 +291,7 @@ Returning non-0 will halt halfMod's processing of this line. You should always r
 You can close the hook from within the function with `handle.unhookPattern(hook.name);`.
 
 ## hmHandle::createTimer()
-```
+```C++
 int hmHandle::createTimer(std::string name,std::time_t interval,std::string function,std::string args = "")
 ```
 Create a timer.
@@ -271,7 +306,7 @@ Member | Description
 Returns the total number of timers registered by this plugin or `-1` on error.
 
 ## hmHandle::killTimer()
-```
+```C++
 int hmHandle::killTimer(std::string name)
 ```
 Kill a timer registered by this plugin.  
@@ -284,7 +319,7 @@ Member | Description
 Returns the total number of timers registered by this plugin.
 
 ## hmHandle::triggerTimer()
-```
+```C++
 int hmHandle::triggerTimer(std::string name)
 ```
 Set all timers with `name` to run their function on the next tick.
@@ -296,7 +331,7 @@ Member | Description
 Returns the total number of timers set to trigger.
 
 **Syntax for a timer's function:**
-```
+```C++
 int timerFunc(hmHandle &handle,std::string args)
 ```
 
@@ -309,56 +344,56 @@ Member | Description
 Returning `0` will make this timer loop. Returning non-0 will stop the timer.
 
 ## hmHandle::findCmd()
-```
+```C++
 hmCommand hmHandle::findCmd(std::string command)
 ```
 Returns a copy of the hmCommand struct containing `command`. If `command` does not exist then an empty struct is returned.
 
 ## hmHandle::findHook()
-```
+```C++
 hmHook hmHandle::findHook(std::string name)
 ```
 Returns a copy of the hmHook struct by name. If no hook exists by the name of `name` then an empty struct is returned.
 
 ## hmHandle::findEvent()
-```
+```C++
 hmEvent hmHandle::findEvent(int event)
 ```
 Returns a copy of the hmEvent struct that is associated with `event`. If no event exists for `event` then an empty struct is returned.
 
 ## hmHandle::findTimer()
-```
+```C++
 hmTimer hmHandle::findTimer(std::string name)
 ```
 Returns a copy of the hmTimer struct by name. If no timer exists by the name of `name` then an empty struct is returned.
 
 ## hmHandle::totalCmds()
-```
+```C++
 int hmHandle::totalCmds()
 ```
 Returns the total number of commands registered by this plugin.
 
 ## hmHandle::totalEvents()
-```
+```C++
 int hmHandle::totalEvents()
 ```
 Returns the total number of events registered by this plugin.
 
 ## hmHandle::vars
-```
+```C++
 std::string hmHandle::vars
 ```
 This is a variable that the plugin can access for whatever reason it may want. halfMod does not use this variable for anything.
 
 ## hmHandle::invalidTimers
-```
+```C++
 bool hmHandle::invalidTimers
 ```
 This variable is used internally by halfMod when iterating through timers.  
 This variable is set to true when a timer is created or removed, telling halfMod to re-validate the current iterator.
 
 ## Vectors
-```
+```C++
 std::vector<hmCommand> cmds
 std::vector<hmHook> hooks
 std::vector<hmTimer> timers
@@ -366,7 +401,7 @@ std::vector<hmTimer> timers
 All of these are used internally by halfMod. More information about them in the **structs** section of this page.
 
 # Structs
-```
+```C++
 struct hmInfo
 {
     std::string name;
@@ -410,7 +445,7 @@ These are mostly used internally, but can be used by plugins as well.
 These can be modified, but doing so should be avoided. Instead use the `hmHandle` functions built for modifying/creating them.
 
 ## hmPlayer
-```
+```C++
 struct hmPlayer
 {
     std::string name;
@@ -442,7 +477,7 @@ Member | Description
 `custom` | _Only used in plugins._ This variable is never saved to the `player.dat` file, but it is read to from it. In the `player.dat` file any unknown item is treated as custom and each line will be stored here seperated by newline characters. (`\n`)
 
 ## hmAdmin
-```
+```C++
 struct hmAdmin
 {
     std::string client;
@@ -457,7 +492,7 @@ Member | Description
 `flags` | Player's admin flags.
 
 ## hmGlobal
-```
+```C++
 struct hmGlobal
 {
     std::vector<hmPlayer> players;
@@ -496,20 +531,20 @@ Member | Description
 ### Functions
 
 ## mkdirIf()
-```
+```C++
 void mkdirIf(const char *path)
 ```
 Makes a directory if it doesn't already exist.
 
 ## stripFormat()
-```
+```C++
 std::string stripFormat(std::string str)
 ```
 Removes all Minecraft formatting codes from `str`. This means all colors, bold, italic, etc created with the `§` character.  
 Returns the stripped string.
 
 ## recallGlobal()
-```
+```C++
 hmGlobal *recallGlobal(hmGlobal *global);
 ```
 This is a very basic function. It was the solution to passing all needed info including players and server settings to each plugin without using any `global` variables.  
@@ -517,7 +552,7 @@ Statically stores the passed `hmGlobal` stuct the first time it is called.
 Returns the stored `hmGlobal` struct.
 
 ## hmSendRaw()
-```
+```C++
 void hmSendRaw(std::string raw, bool output = true)
 ```
 Sends a raw, unformatted, command to the Minecraft server.
@@ -528,7 +563,7 @@ Member | Description
 `output` | Optional command. If set to `false` will act the same as when launched with the `--quiet` switch.
 
 ## hmReplyToClient()
-```
+```C++
 void hmReplyToClient(std::string client, std::string message)
 ```
 Sends a formatted `tellraw` message to the client. If client is `#SERVER` outputs unformatted to the console.
@@ -539,7 +574,7 @@ Member | Description
 `message` | The message to send.
 
 ## hmSendCommandFeedback()
-```
+```C++
 void hmSendCommandFeedback(std::string client, std::string message)
 ```
 Sends a formatted message to all players. Players will see this message differently depending on if they have the `FLAG_ADMIN` flag or not.  
@@ -564,7 +599,7 @@ Output for yourself:
 ```
 
 ## hmSendMessageAll()
-```
+```C++
 void hmSendMessageAll(std::string message)
 ```
 Sends a message to all players.
@@ -574,7 +609,7 @@ Member | Description
 `message` | The message to send.
 
 ## hmIsPlayerOnline()
-```
+```C++
 bool hmIsPlayerOnline(std::string client)
 ```
 
@@ -586,7 +621,7 @@ Returns `true` is `client` is online.
 No need to `stripFormat()` on the client's name. This will happen internally.
 
 ## hmGetPlayerInfo()
-```
+```C++
 hmPlayer hmGetPlayerInfo(std::string client)
 ```
 
@@ -598,7 +633,7 @@ Returns the entire `hmPlayer` struct for an online player.
 Returns an empty struct is the player is offline.
 
 ## hmGetPlayerData()
-```
+```C++
 hmPlayer hmGetPlayerData(std::string client)
 ```
 
@@ -611,7 +646,7 @@ Returns the entire `hmPlayer` struct for a player that has joined the server.
 Returns a struct with only the `name` member set if the player has never joined.
 
 ## hmGetPlayerUUID()
-```
+```C++
 std::string hmGetPlayerUUID(std::string client)
 ```
 
@@ -622,7 +657,7 @@ Member | Description
 Returns the player's UUID.
 
 ## hmGetPlayerIP()
-```
+```C++
 std::string hmGetPlayerIP(std::string client)
 ```
 
@@ -633,7 +668,7 @@ Member | Description
 Returns the player's IP.
 
 ## hmGetPlayerFlags()
-```
+```C++
 int hmGetPlayerFlags(std::string client)
 ```
 
@@ -644,7 +679,7 @@ Member | Description
 Returns the player's access flags.
 
 ## hmProcessTargets()
-```
+```C++
 int hmProcessTargets(std::string client, std::string target, std::vector<hmPlayer> &targList, int filter)
 ```
 Generates a vector of `hmPlayer` structs, one for each player that matches the `target`.
@@ -688,7 +723,7 @@ The string is only the alphabetical representation for each flag you wish to che
 Beginning the string with a `!` negates the targets: `!abc` is the same as the identifier `%f!abc`
 
 ## hmOutQuiet()
-```
+```C++
 void hmOutQuiet(std::string text)
 ```
 Outputs a message to the console unless halfMod was launched with `--quiet`.
@@ -698,7 +733,7 @@ Member | Description
 `text` | Text to output to console.
 
 ## hmOutVerbose()
-```
+```C++
 void hmOutVerbose(std::string text)
 ```
 Outputs a message to the console if halfMod was launched with `--verbose`.
@@ -708,7 +743,7 @@ Member | Description
 `text` | Text to output to console.
 
 ## hmOutDebug()
-```
+```C++
 void hmOutDebug(std::string text)
 ```
 Outputs a message to the console if halfMod was launched with `--debug`.
@@ -718,7 +753,7 @@ Member | Description
 `text` | Text to output to console.
 
 ## hmLog()
-```
+```C++
 void hmLog(std::string data, int logType, std::string logFile)
 ```
 Writes `data` to a logfile if `logType` is set.
