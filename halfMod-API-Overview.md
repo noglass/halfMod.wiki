@@ -689,7 +689,7 @@ Beginning the string with a `!` negates the targets: `!abc` is the same as the i
 
 ## hmOutQuiet()
 ```
-hmOutQuiet(std::string text)
+void hmOutQuiet(std::string text)
 ```
 Outputs a message to the console unless halfMod was launched with `--quiet`.
 
@@ -699,7 +699,7 @@ Member | Description
 
 ## hmOutVerbose()
 ```
-hmOutVerbose(std::string text)
+void hmOutVerbose(std::string text)
 ```
 Outputs a message to the console if halfMod was launched with `--verbose`.
 
@@ -709,7 +709,7 @@ Member | Description
 
 ## hmOutDebug()
 ```
-hmOutDebug(std::string text)
+void hmOutDebug(std::string text)
 ```
 Outputs a message to the console if halfMod was launched with `--debug`.
 
@@ -727,7 +727,7 @@ Member | Description
 :--- | :---
 `data` | Data to log.
 `logType` | A log method.
-`logFile` | The file to write to. Starting director is `./halfMod/logs/`.
+`logFile` | The file to write to. Starting directory is `./halfMod/logs/`.
 
 **Log Methods:**
 
