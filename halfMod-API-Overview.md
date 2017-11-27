@@ -687,5 +687,54 @@ If using `FILTER_FLAGS` the target string changes slightly:
 The string is only the alphabetical representation for each flag you wish to check: `abc` is the same as the identifier `%fabc`  
 Beginning the string with a `!` negates the targets: `!abc` is the same as the identifier `%f!abc`
 
-# More coming soon...
-This might just take longer than actually writing the API did...
+## hmOutQuiet()
+```
+hmOutQuiet(std::string text)
+```
+Outputs a message to the console unless halfMod was launched with `--quiet`.
+
+Member | Description
+:--- | :---
+`text` | Text to output to console.
+
+## hmOutVerbose()
+```
+hmOutVerbose(std::string text)
+```
+Outputs a message to the console if halfMod was launched with `--verbose`.
+
+Member | Description
+:--- | :---
+`text` | Text to output to console.
+
+## hmOutDebug()
+```
+hmOutDebug(std::string text)
+```
+Outputs a message to the console if halfMod was launched with `--debug`.
+
+Member | Description
+:--- | :---
+`text` | Text to output to console.
+
+## hmLog
+```
+void hmLog(std::string data, int logType, std::string logFile)
+```
+Writes `data` to a logfile if `logType` is set.
+
+Member | Description
+:--- | :---
+`data` | Data to log.
+`logType` | A log method.
+`logFile` | The file to write to. Starting director is `./halfMod/logs/`.
+
+**Log Methods:**
+
+Method | Purpose
+:--- | :---
+`LOG_KICK` | Used to log when a player is kicked.
+`LOG_BAN` | Used to log when a player is banned.
+`LOG_OP` | Used to log when a player is OP'd or DE-OP'd.
+`LOG_WHITELIST` | Used to log when a player has been added or removed from the whitelist or the whitelist settings have changed.
+`LOG_ALWAYS` | Ignores log settings.
