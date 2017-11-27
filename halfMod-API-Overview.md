@@ -306,7 +306,7 @@ Member | Description
 `handle` | This plugin.
 `args` | The same string passed when creating the timer.
 
-Returning `0` will make this timer loop. Returning non-0 will stop the plugin.
+Returning `0` will make this timer loop. Returning non-0 will stop the timer.
 
 ## hmHandle::findCmd()
 ```
