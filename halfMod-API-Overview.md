@@ -493,5 +493,75 @@ Member | Description
 `logMethod` | Various log options OR'd together.
 `maxPlayers` | Max number of players the Minecraft server will allow.
 
+### Functions
+
+## mkdirIf()
+```
+void mkdirIf(const char *path)
+```
+Makes a directory if it doesn't already exist.
+
+## stripFormat()
+```
+std::string stripFormat(std::string str)
+```
+Removes all Minecraft formatting codes from `str`. This means all colors, bold, italic, etc created with the `§` character.  
+Returns the stripped string.
+
+## recallGlobal()
+```
+hmGlobal *recallGlobal(hmGlobal *global);
+```
+This is a very basic function. It was the solution to passing all needed info including players and server settings to each plugin without using any `global` variables.  
+Statically stores the passed `hmGlobal` stuct the first time it is called.  
+Returns the stored `hmGlobal` struct.
+
+## hmSendRaw()
+```
+void hmSendRaw(std::string raw, bool output = true)
+```
+Sends a raw, unformatted, command to the Minecraft server.
+
+Member | Description
+:--- | :---
+`raw` | The command to send.
+`output` | Optional command. If set to `false` will act the same as when launched with the `--quiet` switch.
+
+## hmReplyToClient()
+```
+void hmReplyToClient(std::string client, std::string message)
+```
+Sends a formatted `tellraw` message to the client. If client is `#SERVER` outputs unformatted to the console.
+
+Member | Description
+:--- | :---
+`client` | The name of the player to send the message to.
+`message` | The message to send.
+
+## hmSendCommandFeedback()
+```
+void hmSendCommandFeedback(std::string client, std::string message)
+```
+Sends a formatted message to all players. Players will see this message differently depending on if they have the `FLAG_ADMIN` flag or not.  
+Players with the flag will see the name of the player that ran the command and other players will see `ADMIN: ` instead.
+
+Member | Description
+:--- | :---
+`client` | The player who ran the command.
+`message` | The feedback from the command.
+
+Output for non-admins:
+```
+ADMIN: Kicked player PooPooHead (why ya such a poo?)
+```
+Output for admins:
+```
+goots_: Kicked player PooPooHead (why ya such a poo?)
+```
+Output for yourself:
+```
+Kicked player PooPooHead (why ya such a poo?)
+```
+
 # More coming soon...
 This might just take longer than actually writing the API did...
