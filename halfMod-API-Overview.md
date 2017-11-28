@@ -27,7 +27,7 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[totalEvents()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhandletotalevents)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[vars](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhandlevars)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[invalidTimers](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhandleinvalidtimers)
-* [Vectors](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#vectors)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Vectors](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#vectors)
 * [Structs](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#structs)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmPlayer](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmplayer)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmAdmin](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmadmin)
