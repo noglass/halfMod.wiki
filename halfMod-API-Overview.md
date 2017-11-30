@@ -211,7 +211,7 @@ hmInfo hmHandle::getInfo()
 ```
 Used internally by halfMod.  
 
-Returns the hmInfo struct that was defined by the `hmHandle::pluginInfo()` function.
+Returns the `hmInfo` struct that was defined by the `hmHandle::pluginInfo()` function.
 
 ## hmHandle::hookEvent()
 ```C++
@@ -406,25 +406,25 @@ Returning `0` will make this timer loop. Returning non-0 will stop the timer.
 ```C++
 hmCommand hmHandle::findCmd(std::string command)
 ```
-Returns a copy of the hmCommand struct containing `command`. If `command` does not exist then an empty struct is returned.
+Returns a copy of the `hmCommand` struct containing `command`. If `command` does not exist then an empty struct is returned.
 
 ## hmHandle::findHook()
 ```C++
 hmHook hmHandle::findHook(std::string name)
 ```
-Returns a copy of the hmHook struct by name. If no hook exists by the name of `name` then an empty struct is returned.
+Returns a copy of the `hmHook` struct by name. If no hook exists by the name of `name` then an empty struct is returned.
 
 ## hmHandle::findEvent()
 ```C++
 hmEvent hmHandle::findEvent(int event)
 ```
-Returns a copy of the hmEvent struct that is associated with `event`. If no event exists for `event` then an empty struct is returned.
+Returns a copy of the `hmEvent` struct that is associated with `event`. If no event exists for `event` then an empty struct is returned.
 
 ## hmHandle::findTimer()
 ```C++
 hmTimer hmHandle::findTimer(std::string name)
 ```
-Returns a copy of the hmTimer struct by name. If no timer exists by the name of `name` then an empty struct is returned.
+Returns a copy of the `hmTimer` struct by name. If no timer exists by the name of `name` then an empty struct is returned.
 
 ## hmHandle::totalCmds()
 ```C++
