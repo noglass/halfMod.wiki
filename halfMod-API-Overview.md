@@ -29,11 +29,11 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[invalidTimers](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhandleinvalidtimers)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Vectors](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#vectors)
 * [Structs](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#structs)
-* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmInfo](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#structs)
-* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmCommand](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#structs)
-* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmHook](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#structs)
-* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmEvent](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#structs)
-* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmTimer](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#structs)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmInfo](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hminfo)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmCommand](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmcommand)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmHook](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhook)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmEvent](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmevent)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmTimer](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmtimer)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmPlayer](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmplayer)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmAdmin](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmadmin)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmGlobal](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmglobal)
@@ -271,7 +271,13 @@ Registers a user command of the name `function`, not a pointer to the function, 
 
 Member | Description
 :--- | :---
-`command` | The command name used to call `function`.
+`command` | The command name used to call `function`.Member | Description
+:--- | :---
+`name` | The plugin's display name.
+`author` | The name of the person who wrote the plugin.
+`description` | A brief description of the plugin.
+`version` | The version number of the plugin.
+`url` | A url to the plugin or author's page of choice.
 `function` | The name of the function to be called. This function is always an int.
 `description` | Optional and is displayed in the output of the `hm_info` command.
 
@@ -460,6 +466,11 @@ std::vector<hmTimer> timers
 All of these are used internally by halfMod. More information about them in the **structs** section of this page.
 
 # Structs
+
+These are mostly used internally, but can be used by plugins as well.  
+These should only really be read from, but can be modified. Doing so should be avoided where possible; instead use the `hmHandle` functions built for modifying/creating them.
+
+## hmInfo
 ```C++
 struct hmInfo
 {
@@ -469,7 +480,19 @@ struct hmInfo
     std::string version;
     std::string url;
 };
+```
+Each plugin's `hmHandle` class contains a private hmInfo struct that is filled with the `pluginInfo()` member function.
 
+Member | Description
+:--- | :---
+`name` | The plugin's display name.
+`author` | The name of the person who wrote the plugin.
+`description` | A brief description of the plugin.
+`version` | The version number of the plugin.
+`url` | A url to the plugin or author's page of choice.
+
+## hmCommand
+```C++
 struct hmCommand
 {
     std::string cmd;
@@ -477,20 +500,50 @@ struct hmCommand
     int flag;
     std::string desc;
 };
+```
+Each plugin's `hmHandle` class contains a vector of `hmCommand` structs. Each one contains the information of one command that the plugin has registered.
 
+Member | Description
+:--- | :---
+`cmd` | The command name.
+`func` | A pointer to the function to be called when the command is ran.
+`flag` | The access level required by a player to run this command.
+`desc` | Brief description of the command. Displayed in the output of the `hm_info` command.
+
+## hmHook
+```C++
 struct hmHook
 {
     std::string name;
     std::string ptrn;
     int (*func)(hmHandle&,hmHook,std::smatch);
 };
+```
+Each plugin's `hmHandle` class contains a vector of `hmHook` structs. Each one contains the information of one regex pattern that the plugin has hooked.
 
+Member | Description
+:--- | :---
+`name` | The reference name for this hook.
+`ptrn` | The regex pattern.
+`func` | A pointer to the function to be called when this hook triggers.
+
+## hmEvent
+```C++
 struct hmEvent
 {
     int event;
     int (*func)(hmHandle&,std::smatch);
 };
+```
+Each plugin's `hmHandle` class contains a private vector of `hmEvent` structs. Each one contains the information of one event that the plugin has registered.
 
+Member | Description
+:--- | :---
+`event` | The associated event's ID.
+`func` | A pointer to the function to be called when the event triggers.
+
+## hmTimer
+```C++
 struct hmTimer
 {
     std::string name;
@@ -500,8 +553,15 @@ struct hmTimer
     std::string args;
 };
 ```
-These are mostly used internally, but can be used by plugins as well.  
-These can be modified, but doing so should be avoided. Instead use the `hmHandle` functions built for modifying/creating them.
+Each plugin's `hmHandle` class conains a vector of `hmTimer` structs. Each one contains the information of one timer the plugin is currently running.
+
+Member | Description
+:--- | :---
+`name` | The reference name of this timer.
+`interval` | Amount of seconds to wait after initiated until triggering.
+`last` | The UNIX timestamp of the time this either initiated or last triggered.
+`func` | A pointer to the function to call when the timer triggers.
+`args` | A string to pass to the function when triggering.
 
 ## hmPlayer
 ```C++
