@@ -272,12 +272,6 @@ Registers a user command of the name `function`, not a pointer to the function, 
 Member | Description
 :--- | :---
 `command` | The command name used to call `function`.Member | Description
-:--- | :---
-`name` | The plugin's display name.
-`author` | The name of the person who wrote the plugin.
-`description` | A brief description of the plugin.
-`version` | The version number of the plugin.
-`url` | A url to the plugin or author's page of choice.
 `function` | The name of the function to be called. This function is always an int.
 `description` | Optional and is displayed in the output of the `hm_info` command.
 
