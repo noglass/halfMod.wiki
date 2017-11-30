@@ -613,11 +613,11 @@ Version | Integer Representation
 ```C++
 hmGlobal *global;
 int ver = mcVerInt(recallGlobal(global)->mcVer);
-if ((ver > 17000000) || (ver >= 113000))
+if ((ver > 17000000) || ((ver >= 113000) && (ver < 1000000)))
 {
     // use 1.13 commands.
 }
-else if ((ver > 13003700) || (ver >= 107020))
+else if ((ver > 13003700) || ((ver >= 107020) && (ver < 1000000)))
 {
     // use 1.7.2+ commands.
 }
