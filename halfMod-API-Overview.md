@@ -481,7 +481,7 @@ struct hmInfo
     std::string url;
 };
 ```
-Each plugin's `hmHandle` class contains a private hmInfo struct that is filled with the `pluginInfo()` member function.
+Each plugin's `hmHandle` class contains a private `hmInfo` struct that is filled with the `pluginInfo()` member function.
 
 Member | Description
 :--- | :---
