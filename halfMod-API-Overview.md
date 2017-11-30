@@ -217,7 +217,7 @@ Returns the hmInfo struct that was defined by the `hmHandle::pluginInfo()` funct
 ```C++
 int hmHandle::hookEvent(int event,std::string function)
 ```
-Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default. Event ID's can be found inside `./src/api/halfmod.h`. `function` is the name of the function defined within the plugin.  
+Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default.
 
 Member | Description
 :--- | :---
