@@ -599,7 +599,7 @@ Return value is also stored statically so it will only reprocess in the case tha
 **Example return values:**
 
 Version | Integer Representation
-:--- | :---:
+:---: | ---:
 0.1.3 | 1030
 1.7.2 | 107020
 13w37a | 13003701
