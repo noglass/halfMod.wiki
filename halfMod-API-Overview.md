@@ -559,7 +559,7 @@ Member | Description
 :--- | :---
 `name` | The reference name of this timer.
 `interval` | Amount of seconds to wait after initiated until triggering.
-`last` | The UNIX timestamp of the time this either initiated or last triggered.
+`last` | The Unix timestamp of the time this either initiated or last triggered.
 `func` | A pointer to the function to call when the timer triggers.
 `args` | A string to pass to the function when triggering.
 
