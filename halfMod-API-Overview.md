@@ -33,6 +33,7 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmAdmin](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmadmin)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmGlobal](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmglobal)
 * [Functions](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#functions)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[mcVerInt()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#mcverint)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[mkdirIf()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#mkdirif)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[stripFormat()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#stripformat)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[recallGlobal()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#recallglobal-1)
@@ -582,6 +583,49 @@ Member | Description
 `maxPlayers` | Max number of players the Minecraft server will allow.
 
 ### Functions
+
+## mcVerInt()
+```C++
+int mcVerInt(std::string version)
+```
+Returns an integer representation of the Minecraft version.
+
+Member | Description
+:--- | :---
+`version` | The version to convert.
+
+Return value is also stored statically so it will only reprocess in the case that you are requesting a different version.  
+
+**Example return values:**
+
+Version | Integer Representation
+:--- | :---:
+0.1.3 | 1030
+1.7.2 | 107020
+13w37a | 13003701
+1.8 | 108000
+1.12.2 | 112020
+1.13 | 113000
+17w47b | 17004702
+17w48a | 17004801
+
+**Usage:**
+```C++
+hmGlobal *global;
+int ver = mcVerInt(recallGlobal(global)->mcVer);
+if ((ver > 17000000) || (ver >= 113000))
+{
+    // use 1.13 commands.
+}
+else if ((ver > 13003700) || (ver >= 107020))
+{
+    // use 1.7.2+ commands.
+}
+else
+{
+    // use pre-1.7.2 commands.
+}
+```
 
 ## mkdirIf()
 ```C++
