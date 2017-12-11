@@ -30,6 +30,7 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Vectors](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#vectors)
 * [Structs](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#structs)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmInfo](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hminfo)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmPlugin](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmplugin)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmCommand](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmcommand)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmHook](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhook)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmEvent](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmevent)
@@ -43,6 +44,7 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[stripFormat()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#stripformat)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[recallGlobal()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#recallglobal-1)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmSendRaw()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmsendraw)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmServerCommand()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmservercommand)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmReplyToClient()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmreplytoclient)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmSendCommandFeedback()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmsendcommandfeedback)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmSendMessageAll()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmsendmessageall)
@@ -57,6 +59,8 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmOutVerbose()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmoutverbose)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmOutDebug()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmoutdebug)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmLog()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmlog)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmIsPluginLoaded()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmispluginloaded)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmGetPluginVersion()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmgetpluginversion)
 
 # Events
 
@@ -87,21 +91,22 @@ int onFakePlayerText(hmHandle&,smatch); | Called when an entity or non-existant 
 int onPlayerDeath(hmHandle&,smatch); | Called when a player dies | 1 = player name, 2 = death message
 int onWorldInit(hmHandle&,smatch); | Called when the world has completely finished initializing | 1 = world prep time
 int onHShellConnect(hmHandle&,smatch); | Called when halfMod has connected to halfShell | 1 = halfShell version, 2 = minecraft screen name, 3 = minecraft version
-int onHShellDisconnect(hmHandle&,smatch); | Called when halfMod has disconnected from halfShell | smatch is empty
 
-### There are two exceptions to the events:
+### There are some exceptions to the events:
 
 Event | Description
  :--- | :---
 void onPluginStart(hmHandle&,hmGlobal*); | Called on plugin load
 void onPluginEnd(hmHandle&); | Called on plugin unload
+int onHShellDisconnect(hmHandle&); | Called when halfMod has disconnected from halfShell
+int onServerShutdownPost(hmHandle&); | Called when the Minecraft server has completely finished shutting down and is no longer running
 
 The `hmGlobal` struct is passed as a pointer to the `onPluginStart` event. This is the only place a plugin can obtain this info. It is very important that you always pass this struct to the `recallGlobal(hmGlobal*)` function from within this event.
 ## recallGlobal()
 ```C++
 hmGlobal *recallGlobal(hmGlobal *global);
 ```
-This is a very basic function. It was the solution to passing all needed info including players and server settings to each plugin without using any `global` variables.
+This is a very basic function. It was the solution to passing all needed info including players and server settings to each plugin without using any _global_ variables.
 
 The first time you call this function from within a plugin, the pointer passed will be statically assigned inside the function. Each plugin has its own environment that no other plugin can communicate with or change. Whenever you call the `recallGlobal()` function it will return the stored pointer. So you can _recall_ the struct elsewhere.
 
@@ -119,7 +124,8 @@ void onPluginStart(hmHandle &handle, hmGlobal *global)
                       "http://arnold.schwarzenegger.justca.me/to/recall/his/struct");
 }
 ```
-The `hmHandle::pluginInfo()` function is required to be inside the `onPluginStart` event or the plugin will fail to load.
+~~The `hmHandle::pluginInfo()` function is required to be inside the `onPluginStart` event or the plugin will fail to load.~~  
+The plugin will now still be allowed to load, but may behave with unintended side affects without this.
 
 **Now to recall and use some of the data:**
 ```C++
@@ -175,7 +181,7 @@ Returns true only if the plugin is loaded.
 ```C++
 std::string hmHandle::getAPI()
 ```
-Returns the halfMod API version used to compile the plugin. This is initialized inside the `hmHandle::pluginInfo()` function.
+Returns the halfMod API version used to compile the plugin. This is initialized inside the `hmHandle::load()` function.
 
 ## hmHandle::getPath()
 ```C++
@@ -215,7 +221,7 @@ Returns the `hmInfo` struct that was defined by the `hmHandle::pluginInfo()` fun
 
 ## hmHandle::hookEvent()
 ```C++
-int hmHandle::hookEvent(int event,std::string function)
+int hmHandle::hookEvent(int event,std::string function,bool withSmatch = true)
 ```
 Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default.
 
@@ -223,6 +229,7 @@ Member | Description
 :--- | :---
 `event` | The ID of the event.
 `function` | The name of the function to register.
+`withSmatch` | Register this event to send a smatch list on call.
 
 **Event IDs:**
 ```C++
@@ -244,6 +251,7 @@ Member | Description
 #define HM_ONCONNECT        16
 #define HM_ONHSCONNECT      17
 #define HM_ONHSDISCONNECT   18
+#define HM_ONSHUTDOWNPOST   19
 ```
 
 Returns the total number of events hooked by the plugin or `-1` on error.
@@ -485,6 +493,24 @@ Member | Description
 `version` | The version number of the plugin.
 `url` | A url to the plugin or author's page of choice.
 
+## hmPlugin
+```C++
+struct hmPlugin
+{
+    std::string path;
+    std::string name;
+    std::string version;
+};
+```
+The hmGlobal struct contains a vector of these structs filled with info of each loaded plugin.  
+This is only simple information about the plugin, used to determine if a plugin is loaded from within another plugin.
+
+Member | Description
+:--- | :---
+`path` | The full filepath to the plugin.
+`name` | The formatted filepath with only the name of the file and any sub directories it lies in.
+`version` | The version number of the plugin.
+
 ## hmCommand
 ```C++
 struct hmCommand
@@ -526,7 +552,8 @@ Member | Description
 struct hmEvent
 {
     int event;
-    int (*func)(hmHandle&,std::smatch);
+    int (*func)(hmHandle&);
+    int (*func_with)(hmHandle&,std::smatch);
 };
 ```
 Each plugin's `hmHandle` class contains a private vector of `hmEvent` structs. Each one contains the information of one event that the plugin has registered.
@@ -535,6 +562,7 @@ Member | Description
 :--- | :---
 `event` | The associated event's ID.
 `func` | A pointer to the function to be called when the event triggers.
+`func_with` | A pointer to the function to be called when the event triggers. Expects a smatch.
 
 ## hmTimer
 ```C++
@@ -610,6 +638,7 @@ struct hmGlobal
 {
     std::vector<hmPlayer> players;
     std::vector<hmAdmin> admins;
+    std::vector<hmPlugin> pluginList;
     std::string mcVer;
     std::string hmVer;
     std::string hsVer;
@@ -629,6 +658,7 @@ Member | Description
 :--- | :---
 `players` | Vector of `hmPlayer` structs. Each one for a different player currently online.
 `admins` | Vector of `hmAdmin` structs. Each one for a different admin definition in the admin config file.
+`pluginList` | Vector of `hmPlugin` structs. Each one for a different loaded plugin.
 `mcVer` | Version of Minecraft that is running.
 `hmVer` | Version of halfMod that is running.
 `hsVer` | Version of halfShell that halfMod is connected to.
@@ -716,13 +746,27 @@ Sends a raw, unformatted, command to the Minecraft server.
 Member | Description
 :--- | :---
 `raw` | The command to send.
-`output` | Optional command. If set to `false` will act the same as when launched with the `--quiet` switch.
+`output` | Optional. If set to `false` will act the same as when launched with the `--quiet` switch.
+
+## hmServerCommand()
+```C++
+void hmServerCommand(std::string raw, bool output = true)
+```
+Sends a command to halfShell to be relayed back to halfMod and executed through the built-in `hm_rcon` command.  
+Utilizes the `hs` built-in halfShell command to bypass the inability to directly communicate with other plugins.  
+This function _can_ be used to run Minecraft commands, but should be avoided if the command will always be a Minecraft command. In that case, using `hmSendRaw()` is encouraged.
+
+Member | Description
+:--- | :---
+`raw` | The command to run.
+`output` | Optional. If set to `false` will act the same as when launched with the `--quiet` switch.
 
 ## hmReplyToClient()
 ```C++
 void hmReplyToClient(std::string client, std::string message)
 ```
-Sends a formatted `tellraw` message (or `tell`, if mcVer is less than 1.7.2) to the client. If client is `#SERVER` outputs unformatted to the console.
+Sends a formatted `tellraw` message (or `tell`, if mcVer is less than 1.7.2) to the client. If client is `#SERVER` outputs unformatted to the console.  
+No need to `stripFormat()` on the client's name. This will happen internally.
 
 Member | Description
 :--- | :---
@@ -734,7 +778,8 @@ Member | Description
 void hmSendCommandFeedback(std::string client, std::string message)
 ```
 Sends a formatted message to all players. Players will see this message differently depending on if they have the `FLAG_ADMIN` flag or not.  
-Players with the flag will see the name of the player that ran the command and other players will see `ADMIN: ` instead.
+Players with the flag will see the name of the player that ran the command and other players will see `ADMIN: ` instead.  
+No need to `stripFormat()` on the client's name. This will happen internally.
 
 Member | Description
 :--- | :---
@@ -786,7 +831,8 @@ Member | Description
 `client` | Name of the player.
 
 Returns the entire `hmPlayer` struct for an online player.  
-Returns an empty struct if the player is offline.
+Returns an empty struct if the player is offline.  
+No need to `stripFormat()` on the client's name. This will happen internally.
 
 ## hmGetPlayerData()
 ```C++
@@ -799,12 +845,14 @@ Member | Description
 
 Loads a player's data from their physical `./halfMod/userdata/player.dat` file. Should not be used if the player is online.
 Returns the entire `hmPlayer` struct for a player that has joined the server.
-Returns a struct with only the `name` member set if the player has never joined.
+Returns a struct with only the `name` member set if the player has never joined.  
+No need to `stripFormat()` on the client's name. This will happen internally.
 
 ## hmGetPlayerUUID()
 ```C++
 std::string hmGetPlayerUUID(std::string client)
 ```
+No need to `stripFormat()` on the client's name. This will happen internally.
 
 Member | Description
 :--- | :---
@@ -816,6 +864,7 @@ Returns the player's UUID.
 ```C++
 std::string hmGetPlayerIP(std::string client)
 ```
+No need to `stripFormat()` on the client's name. This will happen internally.
 
 Member | Description
 :--- | :---
@@ -827,6 +876,7 @@ Returns the player's IP.
 ```C++
 int hmGetPlayerFlags(std::string client)
 ```
+No need to `stripFormat()` on the client's name. This will happen internally.
 
 Member | Description
 :--- | :---
@@ -838,7 +888,8 @@ Returns the player's access flags.
 ```C++
 int hmProcessTargets(std::string client, std::string target, std::vector<hmPlayer> &targList, int filter)
 ```
-Generates a vector of `hmPlayer` structs, one for each player that matches the `target`.
+Generates a vector of `hmPlayer` structs, one for each player that matches the `target`.  
+No need to `stripFormat()` on the client or target names. This will happen internally.
 
 Member | Description
 :--- | :---
@@ -929,3 +980,29 @@ Method | Purpose
 `LOG_OP` | Used to log when a player is OP'd or DE-OP'd.
 `LOG_WHITELIST` | Used to log when a player has been added or removed from the whitelist or the whitelist settings have changed.
 `LOG_ALWAYS` | Ignores log settings.
+
+## hmIsPluginLoaded()
+```C++
+bool hmIsPluginLoaded(std::string nameOrPath, std::string version = "")
+```
+
+Member | Description
+:--- | :---
+`nameOrPath` | Either the exact `name` or `path` of the plugin in question.
+`version` | Optional. If set, the plugin's version must exactly match this string.
+
+Returns true is a plugin is currently loaded.  
+Use this function if the version does not matter or if you are looking for a specific version.  
+If you want to check that the plugin is at least a certain version or higher, use `hmGetPluginVersion()`.
+
+## hmGetPluginVersion()
+```C++
+std::string hmGetPluginVersion(std::string nameOrPath)
+```
+
+Member | Description
+:--- | :---
+`nameOrPath` | Either the exact `name` or `path` of the plugin in question.
+
+Returns the version of a loaded plugin. If no matching plugin is found, returns an empty string.  
+If the version number of the plugin does not matter, use `hmIsPluginLoaded()` instead. Otherwise, this function is handy so you can perform some sort of comparison to determine if the plugin is of a sufficient version.
