@@ -91,6 +91,11 @@ int onFakePlayerText(hmHandle&,smatch); | Called when an entity or non-existant 
 int onPlayerDeath(hmHandle&,smatch); | Called when a player dies | 1 = player name, 2 = death message
 int onWorldInit(hmHandle&,smatch); | Called when the world has completely finished initializing | 1 = world prep time
 int onHShellConnect(hmHandle&,smatch); | Called when halfMod has connected to halfShell | 1 = halfShell version, 2 = minecraft screen name, 3 = minecraft version
+int onCustom1(hmHandle&,smatch) | Called when a console filter registered to ID `168` finds a matching line
+int onCustom2(hmHandle&,smatch) | Called when a console filter registered to ID `176` finds a matching line
+int onCustom3(hmHandle&,smatch) | Called when a console filter registered to ID `184` finds a matching line
+int onCustom4(hmHandle&,smatch) | Called when a console filter registered to ID `192` finds a matching line
+int onCustom5(hmHandle&,smatch) | Called when a console filter registered to ID `200` finds a matching line
 
 ### There are some exceptions to the events:
 
@@ -100,6 +105,7 @@ void onPluginStart(hmHandle&,hmGlobal*); | Called on plugin load
 void onPluginEnd(hmHandle&); | Called on plugin unload
 int onHShellDisconnect(hmHandle&); | Called when halfMod has disconnected from halfShell
 int onServerShutdownPost(hmHandle&); | Called when the Minecraft server has completely finished shutting down and is no longer running
+int onRehashFilter(hmHandle&); | Called when the console filter file has been rehashed or hashed for the first time.
 
 The `hmGlobal` struct is passed as a pointer to the `onPluginStart` event. This is the only place a plugin can obtain this info. It is very important that you always pass this struct to the `recallGlobal(hmGlobal*)` function from within this event.
 ## recallGlobal()
@@ -223,7 +229,7 @@ Returns the `hmInfo` struct that was defined by the `hmHandle::pluginInfo()` fun
 ```C++
 int hmHandle::hookEvent(int event,std::string function,bool withSmatch = true)
 ```
-Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default.
+Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default. This is also used within plugins to register custom events triggered via console filters.
 
 Member | Description
 :--- | :---
@@ -233,25 +239,31 @@ Member | Description
 
 **Event IDs:**
 ```C++
-#define HM_ONAUTH           1
-#define HM_ONJOIN           2
-#define HM_ONWARN           3
-#define HM_ONINFO           4
-#define HM_ONSHUTDOWN       5
-#define HM_ONDISCONNECT     6
-#define HM_ONPART           7
-#define HM_ONADVANCE        8
-#define HM_ONGOAL           9
-#define HM_ONCHALLENGE      10
-#define HM_ONACTION         11
-#define HM_ONTEXT           12
-#define HM_ONFAKETEXT       13
-#define HM_ONDEATH          14
-#define HM_ONWORLDINIT      15
-#define HM_ONCONNECT        16
-#define HM_ONHSCONNECT      17
-#define HM_ONHSDISCONNECT   18
-#define HM_ONSHUTDOWNPOST   19
+#define HM_ONAUTH           8
+#define HM_ONJOIN           16
+#define HM_ONWARN           24
+#define HM_ONINFO           32
+#define HM_ONSHUTDOWN       40
+#define HM_ONDISCONNECT     48
+#define HM_ONPART           56
+#define HM_ONADVANCE        64
+#define HM_ONGOAL           72
+#define HM_ONCHALLENGE      80
+#define HM_ONACTION         88
+#define HM_ONTEXT           96
+#define HM_ONFAKETEXT       104
+#define HM_ONDEATH          112
+#define HM_ONWORLDINIT      120
+#define HM_ONCONNECT        128
+#define HM_ONHSCONNECT      136
+#define HM_ONHSDISCONNECT   144
+#define HM_ONSHUTDOWNPOST   152
+#define HM_ONREHASHFILTER   160
+#define HM_ONCUSTOM_1       168
+#define HM_ONCUSTOM_2       176
+#define HM_ONCUSTOM_3       184
+#define HM_ONCUSTOM_4       192
+#define HM_ONCUSTOM_5       200
 ```
 
 Returns the total number of events hooked by the plugin or `-1` on error.
@@ -585,6 +597,29 @@ Member | Description
 `func` | A pointer to the function to call when the timer triggers.
 `args` | A string to pass to the function when triggering.
 
+## hmConsoleFilter
+```C++
+struct hmConsoleFilter
+{
+    std::regex filter;
+    bool blockOut = false;
+    bool blockEvent = false;
+    bool blockHook = false;
+    int event;
+    std::string name;
+};
+```
+The halfMod engine manages a vector of these, each one contains a different console filter. `hmGlobal` struct contains a pointer to that vector for reading and manipulation.
+
+Member | Description
+:--- | :---
+`filter` | Regex pattern to filter the console output
+`blockOut` | Whether or not to block printing output to console
+`blockEvent` | Whether or not to block event processing
+`blockHook` | Whether or not to block pattern hook processing
+`event` | Optional event ID to trigger when matched
+`name` | Name to identify the filter by
+
 ## hmPlayer
 ```C++
 struct hmPlayer
@@ -650,6 +685,7 @@ struct hmGlobal
     int hsSocket;
     int logMethod;
     int maxPlayers;
+    std::vector<hmConsoleFilter>* conFilter;
 };
 ```
 This struct is automatically filled with data. Some variables are set at different times.
@@ -670,6 +706,7 @@ Member | Description
 `hsSocket` | File descriptor to the open connection with halfShell.
 `logMethod` | Various log options OR'd together.
 `maxPlayers` | Max number of players the Minecraft server will allow.
+`conFilter` | Pointer to the vector of `hmConsoleFilter` structs the engine filters the console output with.
 
 ### Functions
 
@@ -1006,3 +1043,36 @@ Member | Description
 
 Returns the version of a loaded plugin. If no matching plugin is found, returns an empty string.  
 If the version number of the plugin does not matter, use `hmIsPluginLoaded()` instead. Otherwise, this function is handy so you can perform some sort of comparison to determine if the plugin is of a sufficient version.
+
+## hmAddConsoleFilter
+```C++
+int hmAddConsoleFilter(std::string name, std::string ptrn, short blocking = HM_BLOCK_OUTPUT, int event = 0)
+```
+Creates a console filter and adds it to the engine's list.
+
+Member | Description
+:--- | :---
+`name` | Name used to reference this filter
+`ptrn` | Regex pattern to filter console output with
+`blocking` | Optional blocking method. OR the desired methods together
+`event` | Optional event ID to trigger on matches
+
+Returns the total number of registered filters.  
+
+Blocking methods:
+
+Method | Description
+:--- | :---
+HM_NON_BLOCK | Does not block anything, allows total processing
+HM_BLOCK_OUTPUT | Blocks console output, allows total processing
+HM_BLOCK_EVENT | Blocks event processing
+HM_BLOCK_HOOK | Blocks pattern hook processing
+HM_BLOCK_ALL | Blocks everything
+
+## hmRemoveConsoleFilter
+```C++
+int hmRemoveConsoleFilter(std::string name)
+```
+Removes all console filters registered with `name`. All filters created via the consolefilters.txt file are given the name `"config"`.  
+
+Returns the total number of registered filters.
