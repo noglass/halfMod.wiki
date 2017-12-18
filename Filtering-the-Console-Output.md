@@ -2,6 +2,8 @@
 For the 1.13-dev branch version of this page, click [here](https://github.com/nigelSaysHesHappy/halfMod/wiki/%5B1.13%5D-Filtering-the-Console-Output).
 
 
+***
+
 
 The file used to define regex patterns to filter from the console output is located in `./halfMod/config/consolefilter.txt`. There is an example file in the repo that has been configured to work well with the included plugins; ignoring various large outputs that plugins will call for.
 
