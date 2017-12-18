@@ -1,5 +1,5 @@
 # This page refers to the master branch supporting up to version 1.12.2
-For the 1.13-dev branch version of this page, click here [coming soon]
+For the 1.13-dev branch version of this page, click [here](https://github.com/nigelSaysHesHappy/halfMod/wiki/%5B1.13%5D-Filtering-the-Console-Output).
 
 
 
