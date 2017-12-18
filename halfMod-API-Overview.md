@@ -35,6 +35,7 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmHook](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhook)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmEvent](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmevent)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmTimer](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmtimer)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmConsoleFilter](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconsolefilter)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmPlayer](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmplayer)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmAdmin](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmadmin)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmGlobal](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmglobal)
@@ -61,6 +62,8 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmLog()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmlog)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmIsPluginLoaded()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmispluginloaded)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmGetPluginVersion()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmgetpluginversion)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmAddConsoleFilter()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmaddconsolefilter)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmRemoveConsoleFilter()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmremoveconsolefilter)
 
 # Events
 
