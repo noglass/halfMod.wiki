@@ -887,7 +887,7 @@ Member | Description
 
 Returns the iterator pointing to the `hmPlayer` struct for the player.  
 Returns an iterator pointing to the end of the vector if the player is offline.  
-No need to `stripFormat()` on the client's name. This will happen internally.
+No need to `stripFormat()` on the client's name. This will happen internally.  
 The returned iterator can be used to retrieve or to set data of a player.
 
 ## hmGetPlayerData()
@@ -1110,7 +1110,7 @@ Member | Description
 `ifNotPresent` | If true, does not edit the file if any line in the file is equivalent to `data`
 
 If you wanted to remove the player's ip and uuid from the file without adding any new data, you would use this:
-```
+```C++
 hmWritePlayerDat(client,"","uuid=ip");
 ```
 You can also write new data to the file and ignore items at the same time.
