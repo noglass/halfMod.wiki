@@ -51,6 +51,7 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmSendMessageAll()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmsendmessageall)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmIsPlayerOnline()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmisplayeronline)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmGetPlayerInfo()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmgetplayerinfo)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmGetPlayerIterator()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmgetplayeriterator)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmGetPlayerData()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmgetplayerdata)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmGetPlayerUUID()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmgetplayeruuid)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmGetPlayerIP()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmgetplayerip)
@@ -64,6 +65,7 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmGetPluginVersion()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmgetpluginversion)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmAddConsoleFilter()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmaddconsolefilter)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmRemoveConsoleFilter()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmremoveconsolefilter)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmWritePlayerDat()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmwriteplayerdat)
 
 # Events
 
@@ -874,6 +876,20 @@ Returns the entire `hmPlayer` struct for an online player.
 Returns an empty struct if the player is offline.  
 No need to `stripFormat()` on the client's name. This will happen internally.
 
+## hmGetPlayerIterator()
+```C++
+std::vector<hmPlayer>::iterator hmGetPlayerIterator(std::string client)
+```
+
+Member | Description
+:--- | :---
+`client` | Name of the player.
+
+Returns the iterator pointing to the `hmPlayer` struct for the player.  
+Returns an iterator pointing to the end of the vector if the player is offline.  
+No need to `stripFormat()` on the client's name. This will happen internally.
+The returned iterator can be used to retrieve or to set data of a player.
+
 ## hmGetPlayerData()
 ```C++
 hmPlayer hmGetPlayerData(std::string client)
@@ -1079,3 +1095,22 @@ int hmRemoveConsoleFilter(std::string name)
 Removes all console filters registered with `name`. All filters created via the consolefilters.txt file are given the name `"config"`.  
 
 Returns the total number of registered filters.
+
+## hmWritePlayerDat
+```C++
+int hmWritePlayerDat(std::string client, std::string data, std::string ignore, bool ifNotPresent = false)
+```
+Writes `data` to the client's .dat file. The file is parsed first, ignoring any items matching `ignore`.
+
+Member | Description
+:--- | :---
+`client` | Name of the player
+`data` | Full line(s) to write
+`ignore` | List of tokens delimited by "=". Used to remove data from the file
+`ifNotPresent` | If true, does not edit the file if any line in the file is equivalent to `data`
+
+If you wanted to remove the player's ip and uuid from the file without adding any new data, you would use this:
+```
+hmWritePlayerDat(client,"","uuid=ip");
+```
+You can also write new data to the file and ignore items at the same time.
