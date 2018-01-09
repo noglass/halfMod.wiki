@@ -28,6 +28,16 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[vars](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhandlevars)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[invalidTimers](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhandleinvalidtimers)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Vectors](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#vectors)
+* [hmExtension Class Members](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextension-class)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[load()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensionload)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[unload()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensionunload)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[isLoaded()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensionisloaded)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getAPI()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensiongetapi)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getPath()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensiongetpath)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getExtension()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensiongetextension)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[extensionInfo()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensionextensioninfo)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getInfo()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensiongetinfo)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getFunc()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensiongetfunc)
 * [Structs](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#structs)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmInfo](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hminfo)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmPlugin](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmplugin)
@@ -112,7 +122,13 @@ int onHShellDisconnect(hmHandle&); | Called when halfMod has disconnected from h
 int onServerShutdownPost(hmHandle&); | Called when the Minecraft server has completely finished shutting down and is no longer running
 int onRehashFilter(hmHandle&); | Called when the console filter file has been rehashed or hashed for the first time.
 
-The `hmGlobal` struct is passed as a pointer to the `onPluginStart` event. This is the only place a plugin can obtain this info. It is very important that you always pass this struct to the `recallGlobal(hmGlobal*)` function from within this event.
+### Events within Extensions:
+
+Event | Description
+:--- | :---
+int onExtensionLoad(hmExtension&,hmGlobal*); | Called on extension load
+
+The `hmGlobal` struct is passed as a pointer to the `onPluginStart` and `onExtensionLoad` events. This is the only place a plugin or extension can obtain this info. It is very important that you always pass this struct to the `recallGlobal(hmGlobal*)` function from within this event.
 ## recallGlobal()
 ```C++
 hmGlobal *recallGlobal(hmGlobal *global);
@@ -476,6 +492,149 @@ bool hmHandle::invalidTimers
 This variable is used internally by halfMod when iterating through timers.  
 This variable is set to true when a timer is created or removed, telling halfMod to re-validate the current iterator.
 
+## hmExtension Class
+
+Each extension is tied to an `hmExtension` object. Everything about the extension is held inside of it. This is how you will access members of the extension from within plugins.  
+The vector of `hmExtension` objects is stored within the `hmGlobal` object so everything can access them from anywhere.
+
+## Constructors
+```C++
+hmExtension::hmExtension()
+```
+Used internally by halfMod.
+```C++
+hmExtension::hmExtension(std::string extensionPath, hmGlobal *global)
+```
+Used internally by halfMod. Calls `hmExtension::load()`.
+
+## hmExtension::load()
+```C++
+bool hmExtension::load(std::string extensionPath, hmGlobal *global)
+```
+Used internally by halfMod to load the extension. Using this from inside a plugin or extension will likely break everything.
+
+## hmExtension::unload()
+```C++
+void hmExtension::unload()
+```
+Currently not used anywhere. Often causes server crashing when unloading an extension. Excercise extreme caution with this function. Like with `load()` using this will very likely break everything.
+
+## hmExtension::isLoaded()
+```C++
+bool hmExtension::isLoaded()
+```
+Returns true only if the extension is loaded.
+
+## hmExtension::getAPI()
+```C++
+std::string hmExtension::getAPI()
+```
+Returns the halfMod API version used to compile the extension.
+
+## hmExtension::getPath()
+```C++
+std::string hmExtension::getPath()
+```
+Returns the full path to the extension file.
+
+## hmExtension::getExtension()
+```C++
+std::string hmExtension::getExtension()
+```
+Returns the name of the extension. Used in `hm extension` calls.  
+It is effectively the name of the extension without the path or file-type "extension".
+
+## hmExtension::extensionInfo()
+```C++
+void hmExtension::extensionInfo(std::string name, std::string author, std::string description, std::string version, std::string url)
+```
+This function defines the extension information.
+
+Member | Description
+:--- | :---
+`name` | The extensions's display name.
+`author` | The name of the person who wrote the extension.
+`description` | A brief description of the extension.
+`version` | The version number of the extension.
+`url` | A url to the extension or author's page of choice.
+
+## hmExtension::getInfo()
+```C++
+hmInfo hmExtension::getInfo()
+```
+Returns the hmInfo struct that was defined by the `hmExtension::extensionInfo()` function.
+
+## hmExtension::getFunc()
+```C++
+void* hmExtension::getFunc(std::string func)
+```
+Returns the address where the symbol `func` is loaded into memory. If the `func` is not found, returns `NULL`.  
+Technical info here: http://man7.org/linux/man-pages/man3/dlsym.3.html  
+This function directly returns the call to `dlsym(this.module,func.c_str())` the handle has been loaded with these flags `RTLD_NOW|RTLD_GLOBAL`.  
+
+Storing the pointer returned from this function to a global scope variable will almost always cause a seg fault. Instead use `static` variables within the scope that will call them.
+
+### hmExtension::getFunc() Example
+
+Let's start off by assuming the extension we want to pull from is called `my_first_extension`.  
+If the extension has this function defined:
+```C++
+void myExtensionFunction();
+```
+To get the pointer to this function from within a plugin, you will need to redefine the function yourself and point it to the address returned by `getFunc()`:
+```C++
+hmGlobal *global = recallGlobal(NULL);
+void (*theFunction)();
+for (auto it = global->extensions.begin(), ite = global->extensions.end();it != ite;++it)
+    if (it->getExtension() == "my_first_extension")
+        *(void **) (&theFunction) = it->getFunc("myExtensionFunction");
+```
+Now within that same scope, to call the function, you will use this:
+```C++
+(*theFunction)();
+```
+This is the basic linking of symbols, but what if the function we want from the extension isn't a void? What if it returns a value that we want? What if the function has arguments that we need to pass?  
+Take this function from the extension, for example:
+```C++
+double product(double a, double b)
+{
+    return a*b;
+}
+```
+Now let's point to this function and call it from within a plugin:
+```C++
+hmGlobal *global = recallGlobal(NULL);
+double (*product)(double)(double);
+for (auto it = global->extensions.begin(), ite = global->extensions.end();it != ite;++it)
+    if (it->getExtension() == "my_first_extension")
+        *(void **) (&product) = it->getFunc("product");
+double solution = (*product)(4.2)(2.2);
+hmOutDebug(to_string(solution));
+```
+After running this, (assuming `--debug` has been set) the console will output:
+```
+[DEBUG] 9.24
+```
+Now all of this is great, but we do not need to redefine the function and point to it each time we want to call it, so let's create a function that will statically create, store, and call the function all internally:
+```C++
+double extProduct(double a, double b)
+{
+    static bool loadfunc = true;
+    static double (*func)(double)(double);
+    if (loadfunc)
+    {
+        for (auto it = global->extensions.begin(), ite = global->extensions.end();it != ite;++it)
+            if (it->getExtension() == "my_first_extension")
+                *(void **) (&func) = it->getFunc("product");
+        loadfunc = false;
+    }
+    return (*func)(a)(b);
+}
+```
+Now we are free to make calls to `extProduct()` anywhere we want within our plugin and it will automatically be linked to `product()` from our extension.  
+
+For another example, check out `src/extensions/sysinfo.cpp` and `src/plugins/statbar.cpp`.
+
 ## Vectors
 ```C++
 std::vector<hmCommand> cmds
@@ -691,6 +850,7 @@ struct hmGlobal
     int logMethod;
     int maxPlayers;
     std::vector<hmConsoleFilter>* conFilter;
+    std::vector<hmExtension> extensions;
 };
 ```
 This struct is automatically filled with data. Some variables are set at different times.
@@ -712,6 +872,7 @@ Member | Description
 `logMethod` | Various log options OR'd together.
 `maxPlayers` | Max number of players the Minecraft server will allow.
 `conFilter` | Pointer to the vector of `hmConsoleFilter` structs the engine filters the console output with.
+`extensions` | Vector of `hmExtension` objects. Each one for a different extension that is currently loaded.
 
 ### Functions
 
