@@ -27,6 +27,9 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[totalEvents()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhandletotalevents)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[vars](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhandlevars)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[invalidTimers](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhandleinvalidtimers)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[createConVar()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhandlecreateconvar)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hookConVarChange()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhandlehookconvarchange)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[totalCvars()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmhandletotalcvars)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Vectors](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#vectors)
 * [hmExtension Class Members](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextension-class)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[load()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensionload)
@@ -38,6 +41,26 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[extensionInfo()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensionextensioninfo)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getInfo()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensiongetinfo)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getFunc()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensiongetfunc)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hookPattern()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensionhookpattern)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[unhookPattern()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensionunhookpattern)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[createConVar()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensioncreateconvar)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hookConVarChange()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensionhookconvarchange)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[totalCvars()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmextensiontotalcvars)
+* [hmConVar Class Members](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvar-class)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[flags](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvarflags)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hasMin](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvarhasmin)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hasMax](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvarhasmax)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[min](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvarmin)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[max](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvarmax)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getName()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvargetname)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getDesc()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvargetdesc)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getDefault()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvargetdefault)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[reset()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvarreset)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getAsString()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvargetasstring)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getAsBool()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvargetasbool)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getAsInt()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvargetasint)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[getAsFloat()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvargetasfloat)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hooks](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvarhooks)
 * [Structs](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#structs)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmInfo](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hminfo)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmPlugin](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmplugin)
@@ -49,6 +72,7 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmPlayer](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmplayer)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmAdmin](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmadmin)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmGlobal](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmglobal)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmConVarHook](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvarhook)
 * [Functions](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#functions)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[mcVerInt()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#mcverint)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[mkdirIf()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#mkdirif)
@@ -76,6 +100,8 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmAddConsoleFilter()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmaddconsolefilter)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmRemoveConsoleFilter()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmremoveconsolefilter)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmWritePlayerDat()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmwriteplayerdat)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmFindConVar()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmfindconvar)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmFindConVarIt()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmfindconvarit)
 
 # Events
 
@@ -106,6 +132,10 @@ int onFakePlayerText(hmHandle&,smatch); | Called when an entity or non-existant 
 int onPlayerDeath(hmHandle&,smatch); | Called when a player dies | 1 = player name, 2 = death message
 int onWorldInit(hmHandle&,smatch); | Called when the world has completely finished initializing | 1 = world prep time
 int onHShellConnect(hmHandle&,smatch); | Called when halfMod has connected to halfShell | 1 = halfShell version, 2 = minecraft screen name, 3 = minecraft version
+int onGamerule(hmHandle&,smatch); | Called when a gamerule is queried or changes | 1 = gamerule, 2 = "now" (has changed) or "currently" (query), 3 = value
+int onGlobalMessage(hmHandle&,smatch); | Called when the `hmSendMessageAll` command is used from anywhere, after the message is sent | 1 = message
+int onPrintMessage(hmHandle&,smatch); | Called when any somewhat private or server related message is printed to the console | 1 = message
+int onConsoleReceive(hmHandle&,smatch); | Called every time any message is received from the server that does NOT match any HM_BLOCK_OUTPUT filters | 0 = message
 int onCustom1(hmHandle&,smatch) | Called when a console filter registered to ID `168` finds a matching line
 int onCustom2(hmHandle&,smatch) | Called when a console filter registered to ID `176` finds a matching line
 int onCustom3(hmHandle&,smatch) | Called when a console filter registered to ID `184` finds a matching line
@@ -123,6 +153,7 @@ int onServerShutdownPost(hmHandle&); | Called when the Minecraft server has comp
 int onRehashFilter(hmHandle&); | Called when the console filter file has been rehashed or hashed for the first time.
 
 ### Events within Extensions:
+Extensions only have an event for when they are loaded, for all other things, create a hook.
 
 Event | Description
 :--- | :---
@@ -178,13 +209,13 @@ hmHandle::hmHandle()
 Used internally by halfMod.
 
 ```C++
-hmHandle::hmHandle(std::string,hmGlobal*)
+hmHandle::hmHandle(const std::string&,hmGlobal*)
 ```
 Used internally by halfMod. Calls `hmHandle::load()`.
 
 ## hmHandle::load()
 ```C++
-void hmHandle::load(std::string,hmGlobal*)
+void hmHandle::load(const std::string&,hmGlobal*)
 ```
 Used internally by halfMod to load the plugin. Using this inside of a plugin will likely break everything.
 
@@ -225,7 +256,7 @@ It is effectively the name of the plugin without the path or extension.
 
 ## hmHandle::pluginInfo()
 ```C++
-void hmHandle::pluginInfo(std::string name,std::string author,std::string description,std::string version,std::string url)
+void hmHandle::pluginInfo(const std::string &name, const std::string &author, const std::string &description, const std::string &version, const std::string &url)
 ```
 This function defines the plugin information.  
 **It must be called from within the `onPluginStart` event or the plugin will fail to load!!**
@@ -249,6 +280,8 @@ Returns the `hmInfo` struct that was defined by the `hmHandle::pluginInfo()` fun
 ## hmHandle::hookEvent()
 ```C++
 int hmHandle::hookEvent(int event,std::string function,bool withSmatch = true)
+int hmHandle::hookEvent(int event,int (*func)(hmHandle&))
+int hmHandle::hookEvent(int event,int (*func_with)(hmHandle&,std::smatch))
 ```
 Used internally when loading the plugin to register any events found within the plugin. Can also be used within a plugin to create an event by a different name than default. This is also used within plugins to register custom events triggered via console filters.
 
@@ -257,6 +290,9 @@ Member | Description
 `event` | The ID of the event.
 `function` | The name of the function to register.
 `withSmatch` | Register this event to send a smatch list on call.
+`func` | Function pointer to register. Without smatch.
+`func_with` | Function pointer to register. With smatch.
+
 
 **Event IDs:**
 ```C++
@@ -280,20 +316,25 @@ Member | Description
 #define HM_ONHSDISCONNECT   144
 #define HM_ONSHUTDOWNPOST   152
 #define HM_ONREHASHFILTER   160
-#define HM_ONCUSTOM_1       168
-#define HM_ONCUSTOM_2       176
-#define HM_ONCUSTOM_3       184
-#define HM_ONCUSTOM_4       192
-#define HM_ONCUSTOM_5       200
+#define HM_ONGAMERULE       168
+#define HM_ONGLOBALMSG      176
+#define HM_ONPRINTMSG       184
+#define HM_ONCONSOLERECV    192
+#define HM_ONCUSTOM_1       200
+#define HM_ONCUSTOM_2       208
+#define HM_ONCUSTOM_3       216
+#define HM_ONCUSTOM_4       224
+#define HM_ONCUSTOM_5       232
 ```
 
 Returns the total number of events hooked by the plugin or `-1` on error.
 
 ## hmHandle::regAdminCmd()
 ```C++
-int hmHandle::regAdminCmd(std::string command,std::string function,int flags,std::string description = "")
+int hmHandle::regAdminCmd(const std::string &command, const std::string &function, int flags, const std::string &description = "")
+int hmHandle::regAdminCmd(const std::string &command, int (*func)(hmHandle&,std::string,std::string[],int), int flags, const std::string &description = "")
 ```
-Registers an admin command of the name `function`, not a pointer to the function, but just the name of it.
+Registers an admin command to a function.
 
 Member | Description
 :--- | :---
@@ -301,12 +342,14 @@ Member | Description
 `function` | The name of the function to be called. This function is always an int.
 `flags` | The access level a player is required to have to be able to use the command.
 `description` | Optional and is displayed in the output of the `hm_info` command.
+`func` | A pointer to the function to be called.
 
 Returns the total number of commands registered by the plugin or `-1` on error.
 
 ## hmHandle::regConsoleCmd()
 ```C++
-int hmHandle::regConsoleCmd(std::string command,std::string function,std::string description = "")
+int hmHandle::regConsoleCmd(const std::string &command, const std::string &function, const std::string &description = "")
+int hmHandle::regConsoleCmd(const std::string &command, int (*func)(hmHandle&,std::string,std::string[],int), const std::string &description = "")
 ```
 Registers a user command of the name `function`, not a pointer to the function, but just the name of it.
 
@@ -315,12 +358,13 @@ Member | Description
 `command` | The command name used to call `function`.Member | Description
 `function` | The name of the function to be called. This function is always an int.
 `description` | Optional and is displayed in the output of the `hm_info` command.
+`func` | A pointer to the function to be called.
 
 Returns the total number of commands registered by the plugin or `-1` on error.
 
 ## hmHandle::unregCmd()
 ```C++
-int hmHandle::unregCmd(std::string command)
+int hmHandle::unregCmd(const string &command)
 ```
 Removes a command that was strictly registered by the plugin, works for both user and admin commands.  
 Always succeeds even if the command did not exist.
@@ -349,7 +393,8 @@ In the event that multiple commands have been registered with the same name, the
 
 ## hmHandle::hookPattern()
 ```C++
-int hmHandle::hookPattern(std::string name,std::string pattern,std::string function)
+int hmHandle::hookPattern(const std::string &name, const std::string &pattern, const std::string &function)
+int hmHandle::hookPattern(const std::string &name, const std::string &pattern, int (*func)(hmHandle&,hmHook,std::smatch))
 ```
 Hook a regex pattern to trigger a function.
 
@@ -358,12 +403,13 @@ Member | Description
 `name` | The name you can specify to later reference this hook.
 `pattern` | The regex pattern.
 `function` | The name of the function to be called when a line matches `pattern`.
+`func` | A pointer to the function to be called when a line matches `pattern`.
 
 Returns the total number of hooks registered by the plugin or `-1` on error.
 
 ## hmHandle::unhookPattern()
 ```C++
-int hmHandle::unhookPattern(std::string name)
+int hmHandle::unhookPattern(const std::string &name)
 ```
 Removes a hook.  
 Always succeeds even if the hook did not exist.
@@ -392,7 +438,8 @@ You can close the hook from within the function with `handle.unhookPattern(hook.
 
 ## hmHandle::createTimer()
 ```C++
-int hmHandle::createTimer(std::string name,std::time_t interval,std::string function,std::string args = "")
+int hmHandle::createTimer(const std::string &name, long interval, const std::string &function, const std::string &args = "", short type = SECONDS)
+int hmHandle::createTimer(const std::string &name, long interval, int (*func)(hmHandle&,std::string), const std::string &args = "", short type = SECONDS)
 ```
 Create a timer.
 
@@ -402,12 +449,13 @@ Member | Description
 `interval` | Amount of seconds before this timer will trigger.
 `function` | The name of the function to call when `interval` seconds have passed.
 `args` | Optional string to pass to the function.
+`func` | A pointer to the function to call when `interval` seconds have passed.
 
 Returns the total number of timers registered by this plugin or `-1` on error.
 
 ## hmHandle::killTimer()
 ```C++
-int hmHandle::killTimer(std::string name)
+int hmHandle::killTimer(const std::string &name)
 ```
 Kill a timer registered by this plugin.  
 Always succeeds even if the timer did not exist.
@@ -420,7 +468,7 @@ Returns the total number of timers registered by this plugin.
 
 ## hmHandle::triggerTimer()
 ```C++
-int hmHandle::triggerTimer(std::string name)
+int hmHandle::triggerTimer(const std::string &name)
 ```
 Set all timers with `name` to run their function on the next tick.
 
@@ -445,13 +493,13 @@ Returning `0` will make this timer loop. Returning non-0 will stop the timer.
 
 ## hmHandle::findCmd()
 ```C++
-hmCommand hmHandle::findCmd(std::string command)
+hmCommand hmHandle::findCmd(const std::string &command)
 ```
 Returns a copy of the `hmCommand` struct containing `command`. If `command` does not exist then an empty struct is returned.
 
 ## hmHandle::findHook()
 ```C++
-hmHook hmHandle::findHook(std::string name)
+hmHook hmHandle::findHook(const std::string &name)
 ```
 Returns a copy of the `hmHook` struct by name. If no hook exists by the name of `name` then an empty struct is returned.
 
@@ -463,7 +511,7 @@ Returns a copy of the `hmEvent` struct that is associated with `event`. If no ev
 
 ## hmHandle::findTimer()
 ```C++
-hmTimer hmHandle::findTimer(std::string name)
+hmTimer hmHandle::findTimer(const std::string &name)
 ```
 Returns a copy of the `hmTimer` struct by name. If no timer exists by the name of `name` then an empty struct is returned.
 
@@ -492,6 +540,33 @@ bool hmHandle::invalidTimers
 This variable is used internally by halfMod when iterating through timers.  
 This variable is set to true when a timer is created or removed, telling halfMod to re-validate the current iterator.
 
+## hmHandle::createConVar
+```C++
+hmConVar* hmHandle::createConVar(const std::string &name, const std::string &defaultValue, const std::string &description, short flags, bool hasMin, float min, bool hasMax, float max)
+```
+Creates a new ConVar with the variables set. More info here: [hmConVar Class Members](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvar-class)
+Returns a temporary pointer to the created ConVar. This pointer is only usable imediately after creation. You must revalidate the pointer to use it at any other time.  
+If the ConVar by `name` already exists, a pointer to it is returned and no new ConVar is created.
+If the plugin that created the plugin is unloaded, this ConVar will be lost.
+
+## hmHandle::hookConVarChange
+```C++
+int hmHandle::hookConVarChange(hmConVar *cvar, const std::string &function)
+int hmHandle::hookConVarChange(hmConVar *cvar, int (*func)(hmConVar&,std::string,std::string))
+```
+Hooks a function to a ConVar, calling it when the value changes.
+
+Member | Description
+:--- | :---
+`cvar` | Pointer to the ConVar to hook.
+`function` | Name of the function to call when the value of this ConVar changes.
+
+## hmHandle::totalCvars()
+```C++
+int hmHandle::totalCvars()
+```
+Returns the total number of ConVars that the plugin has created.
+
 ## hmExtension Class
 
 Each extension is tied to an `hmExtension` object. Everything about the extension is held inside of it. This is how you will access members of the extension from within plugins.  
@@ -503,13 +578,13 @@ hmExtension::hmExtension()
 ```
 Used internally by halfMod.
 ```C++
-hmExtension::hmExtension(std::string extensionPath, hmGlobal *global)
+hmExtension::hmExtension(const std::string &extensionPath, hmGlobal *global)
 ```
 Used internally by halfMod. Calls `hmExtension::load()`.
 
 ## hmExtension::load()
 ```C++
-bool hmExtension::load(std::string extensionPath, hmGlobal *global)
+bool hmExtension::load(const std::string &extensionPath, hmGlobal *global)
 ```
 Used internally by halfMod to load the extension. Using this from inside a plugin or extension will likely break everything.
 
@@ -546,7 +621,7 @@ It is effectively the name of the extension without the path or file-type "exten
 
 ## hmExtension::extensionInfo()
 ```C++
-void hmExtension::extensionInfo(std::string name, std::string author, std::string description, std::string version, std::string url)
+void hmExtension::extensionInfo(const std::string &name, const std::string &author, const std::string &description, const std::string &version, const std::string &url)
 ```
 This function defines the extension information.
 
@@ -566,13 +641,13 @@ Returns the hmInfo struct that was defined by the `hmExtension::extensionInfo()`
 
 ## hmExtension::getFunc()
 ```C++
-void* hmExtension::getFunc(std::string func)
+void* hmExtension::getFunc(const std::string &func)
 ```
 Returns the address where the symbol `func` is loaded into memory. If the `func` is not found, returns `NULL`.  
 Technical info here: http://man7.org/linux/man-pages/man3/dlsym.3.html  
 This function directly returns the call to `dlsym(this.module,func.c_str())` the handle has been loaded with these flags `RTLD_NOW|RTLD_GLOBAL`.  
 
-Storing the pointer returned from this function to a global scope variable will almost always cause a seg fault. Instead use `static` variables within the scope that will call them.
+~~Storing the pointer returned from this function to a global scope variable will almost always cause a seg fault. Instead use `static` variables within the scope that will call them.~~
 
 ### hmExtension::getFunc() Example
 
@@ -604,11 +679,11 @@ double product(double a, double b)
 Now let's point to this function and call it from within a plugin:
 ```C++
 hmGlobal *global = recallGlobal(NULL);
-double (*product)(double)(double);
+double (*product)(double,double);
 for (auto it = global->extensions.begin(), ite = global->extensions.end();it != ite;++it)
     if (it->getExtension() == "my_first_extension")
         *(void **) (&product) = it->getFunc("product");
-double solution = (*product)(4.2)(2.2);
+double solution = (*product)(4.2,2.2);
 hmOutDebug(to_string(solution));
 ```
 After running this, (assuming `--debug` has been set) the console will output:
@@ -633,7 +708,208 @@ double extProduct(double a, double b)
 ```
 Now we are free to make calls to `extProduct()` anywhere we want within our plugin and it will automatically be linked to `product()` from our extension.  
 
+Statically linking the function doesn't seem to be necessary all the time. Experiment with your extensions/plugins and find the best behaviour that works for your case.  
+
 For another example, check out `src/extensions/sysinfo.cpp` and `src/plugins/statbar.cpp`.
+
+## hmExtension::hookPattern()
+```C++
+int hmExtension::hookPattern(const std::string &name, const std::string &pattern, const std::string &function)
+int hmExtension::hookPattern(const std::string &name, const std::string &pattern, int (*func)(hmHandle&,hmHook,std::smatch))
+```
+Hook a regex pattern to trigger a function.
+
+Member | Description
+:--- | :---
+`name` | The name you can specify to later reference this hook.
+`pattern` | The regex pattern.
+`function` | The name of the function to be called when a line matches `pattern`.
+`func` | A pointer to the function to be called when a line matches `pattern`.
+
+Returns the total number of hooks registered by the extension or `-1` on error.
+
+## hmExtension::unhookPattern()
+```C++
+int hmExtension::unhookPattern(const std::string &name)
+```
+Removes a hook.  
+Always succeeds even if the hook did not exist.
+
+Member | Description
+:--- | :---
+`name` | The name used when creating the hook.
+
+Returns the total number of hooks registered by the extension.
+
+**Syntax for a hook's function:**
+```C++
+int hookFunc(hmExtension &handle,hmHook hook,std::smatch)
+```
+
+Member | Description
+:--- | :---
+`hookFunc` | The name of the function defined when hooking the pattern.
+`handle` | This plugin.
+`smatch` | The match list generated by the regex pattern.
+`hook` | The `hmHook` struct containing this hook's `name`, `ptrn`, and function pointer.
+
+Returning non-0 will halt halfMod's processing of this line. You should always return non-0 when the data obtained was requested and nothing else _should_ need this data. If something else needs the same data, it should request for it itself. It is a good habit to open the hook when requesting data, and closing the hook inside the hook's function.  
+
+You can close the hook from within the function with `handle.unhookPattern(hook.name);`.
+
+## hmExtension::createConVar
+```C++
+hmConVar* hmExtension::createConVar(const std::string &name, const std::string &defaultValue, const std::string &description, short flags, bool hasMin, float min, bool hasMax, float max)
+```
+Creates a new ConVar with the variables set. More info here: [hmConVar Class Members](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmconvar-class)
+Returns a temporary pointer to the created ConVar. This pointer is only usable imediately after creation. You must revalidate the pointer to use it at any other time.  
+If the ConVar by `name` already exists, a pointer to it is returned and no new ConVar is created.
+
+## hmExtension::hookConVarChange
+```C++
+int hmExtension::hookConVarChange(hmConVar *cvar, const std::string &function)
+int hmExtension::hookConVarChange(hmConVar *cvar, int (*func)(hmConVar&,std::string,std::string))
+```
+Hooks a function to a ConVar, calling it when the value changes.
+
+Member | Description
+:--- | :---
+`cvar` | Pointer to the ConVar to hook.
+`function` | Name of the function to call when the value of this ConVar changes.
+
+## hmExtension::totalCvars()
+```C++
+int hmExtension::totalCvars()
+```
+Returns the total number of ConVars that the extension has created.
+
+## hmConVar Class
+
+Each ConVar is tied to an `hmConVar` object. A vector of them is contained within `hmGlobal`, they are not directly tied to plugins or extensions.
+
+## Constructors
+```C++
+hmConVar::hmConVar()
+hmConVar::hmConVar(const std::string &cname, const std::string &defVal, const std::string &description, short flag, bool hasMinimum, float minimum, bool hasMaximum, float maximum)
+```
+Used internally by halfMod.
+
+## hmConVar::flags
+```C++
+short hmConVar::flags
+```
+These flags define certain behaviour of the ConVar. These flags can be OR'd together for the desired effect:
+
+Flag | Meaning
+:--- | :---
+FCVAR_NOTIFY | Clients are notified of changes
+FCVAR_CONSTANT | The cvar is assigned to the default value and cannot be changed
+FCVAR_READONLY | Only internal methods will be able to change the value, gamerule will be able to change it, but hm_cvar will not
+FCVAR_GAMERULE | The cvar is tied to a gamerule of the same name
+
+## hmConVar::hasMin
+```C++
+bool hmConVar::hasMin
+```
+Whether or not the ConVar has a minimum boundary.
+
+## hmConvar::hasMax
+```C++
+bool hmConVar::hasMax
+```
+Whether or not the ConVar has a maximum boundary.
+
+## hmConVar::min
+```C++
+float hmConVar::min
+```
+The minimum boundary for the ConVar, requires `hasMin` to be true.
+
+## hmConVar::max
+```C++
+float hmConVar::max
+```
+The maximum boundary for the ConVar, requires `hasMin` to be true.
+
+## hmConVar::getName
+```C++
+std::string hmConVar::getName()
+```
+Returns the name of the ConVar.
+
+## hmConVar::getDesc
+```C++
+std::string hmConVar::getDesc()
+```
+Returns the description of the ConVar.
+
+## hmConVar::getDefault
+```C++
+std::string hmConVar::getName()
+```
+Returns the default value of the ConVar.
+
+## hmConVar::reset
+```C++
+void hmConVar::reset()
+```
+Resets the value of the ConVar to the default.
+
+## hmConVar::getAsString
+```C++
+std::string hmConVar::getAsString()
+```
+Returns the value of the ConVar as a string.
+
+## hmConVar::getAsBool
+```C++
+bool hmConVar::getAsBool()
+```
+Returns the value of the ConVar as a boolean.
+
+## hmConVar::getAsInt
+```C++
+int hmConVar::getAsInt()
+```
+Returns the value of the ConVar as an int.
+
+## hmConVar::getAsFloat
+```C++
+float hmConVar::getAsFloat()
+```
+Returns the value of the ConVar as a float.
+
+## hmConVar::setString
+```C++
+void hmConVar::setString(std::string newValue, bool wasSet = false)
+```
+Set the value of the ConVar to a string.
+
+`wasSet` is used internally.
+
+## hmConVar::setBool
+```C++
+void hmConVar::setBool(bool newValue)
+```
+Set the value of the ConVar to a boolean.
+
+## hmConVar::setInt
+```C++
+void hmConVar::setInt(int newValue)
+```
+Set the value of the ConVar to an int.
+
+## hmConVar::setFloat
+```C++
+void hmConVar::setFloat(float newValue)
+```
+Set the value of the ConVar to a float.
+
+## hmConVar::hooks
+```C++
+std::vector<hmConVarHook> hooks
+```
+List of callback functions to call when the value of this ConVar is changed.
 
 ## Vectors
 ```C++
@@ -645,8 +921,8 @@ All of these are used internally by halfMod. More information about them in the 
 
 # Structs
 
-These are mostly used internally, but can be used by plugins as well.  
-These should only really be read from, but can be modified. Doing so should be avoided where possible; instead use the `hmHandle` functions built for modifying/creating them.
+These are mostly used internally, but some can be used by plugins as well.  
+These should only really be read from, but can be modified. Doing so should be avoided where possible; instead use the functions built for modifying/creating them.
 
 ## hmInfo
 ```C++
@@ -873,6 +1149,15 @@ Member | Description
 `maxPlayers` | Max number of players the Minecraft server will allow.
 `conFilter` | Pointer to the vector of `hmConsoleFilter` structs the engine filters the console output with.
 `extensions` | Vector of `hmExtension` objects. Each one for a different extension that is currently loaded.
+
+## hmConVarHook
+```C++
+struct hmConVarHook
+{
+    int (*func)(hmConVar&,std::string,std::string);
+};
+```
+This struct just simplifies the type for the vector of hooks.
 
 ### Functions
 
@@ -1275,3 +1560,15 @@ If you wanted to remove the player's ip and uuid from the file without adding an
 hmWritePlayerDat(client,"","uuid=ip");
 ```
 You can also write new data to the file and ignore items at the same time.
+
+## hmFindConVar
+```C++
+hmConVar *hmFindConVar(const std::string &name)
+```
+Returns a pointer to the hmConVar in question.
+
+## hmFindConVarIt
+```C++
+std::vector<hmConVar>::iterator hmFindConVarIt(const std::string &name);
+```
+Returns an iterator to the hmConVar in question.
