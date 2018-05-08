@@ -446,10 +446,19 @@ Create a timer.
 Member | Description
 :--- | :---
 `name` | The name of this timer for future reference.
-`interval` | Amount of seconds before this timer will trigger.
-`function` | The name of the function to call when `interval` seconds have passed.
+`interval` | Amount of time before this timer will trigger.
+`function` | The name of the function to call when `interval` has passed.
 `args` | Optional string to pass to the function.
-`func` | A pointer to the function to call when `interval` seconds have passed.
+`func` | A pointer to the function to call when `interval` has passed.
+`type` | The resolution of the timer.
+
+Resolution types:
+```C++
+#define SECONDS         0
+#define MILLISECONDS    1
+#define MICROSECONDS    2
+#define NANOSECONDS     3
+```
 
 Returns the total number of timers registered by this plugin or `-1` on error.
 
@@ -1021,10 +1030,11 @@ Member | Description
 struct hmTimer
 {
     std::string name;
-    std::time_t interval;
-    std::time_t last;
+    long interval;
+    std::chrono::high_resolution_clock::time_point last;
     int (*func)(hmHandle&,std::string);
     std::string args;
+    short type;
 };
 ```
 Each plugin's `hmHandle` class conains a vector of `hmTimer` structs. Each one contains the information of one timer the plugin is currently running.
@@ -1114,14 +1124,15 @@ struct hmGlobal
     std::vector<hmPlayer> players;
     std::vector<hmAdmin> admins;
     std::vector<hmPlugin> pluginList;
+    std::vector<hmConVar> conVars;
     std::string mcVer;
     std::string hmVer;
     std::string hsVer;
     std::string world;
     std::string mcScreen;
-    bool quiet;
-    bool verbose;
-    bool debug;
+    bool quiet = false;
+    bool verbose = false;
+    bool debug = false;
     int hsSocket;
     int logMethod;
     int maxPlayers;
@@ -1136,6 +1147,7 @@ Member | Description
 `players` | Vector of `hmPlayer` structs. Each one for a different player currently online.
 `admins` | Vector of `hmAdmin` structs. Each one for a different admin definition in the admin config file.
 `pluginList` | Vector of `hmPlugin` structs. Each one for a different loaded plugin.
+`conVars` | Vector of `hmConVar` structs. Each one for a different ConVar.
 `mcVer` | Version of Minecraft that is running.
 `hmVer` | Version of halfMod that is running.
 `hsVer` | Version of halfShell that halfMod is connected to.
