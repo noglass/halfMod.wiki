@@ -183,7 +183,8 @@ void onPluginStart(hmHandle &handle, hmGlobal *global)
 }
 ```
 ~~The `hmHandle::pluginInfo()` function is required to be inside the `onPluginStart` event or the plugin will fail to load.~~  
-The plugin will now still be allowed to load, but may behave with unintended side affects without this.
+~~The plugin will now still be allowed to load, but may behave with unintended side affects without this.~~  
+The `hmHandle::pluginInfo()` function has become a requirement once again.
 
 **Now to recall and use some of the data:**
 ```C++
