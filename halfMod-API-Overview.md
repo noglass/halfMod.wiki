@@ -102,6 +102,8 @@ This page aims to be a complete reference for the halfMod API.
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmWritePlayerDat()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmwriteplayerdat)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmFindConVar()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmfindconvar)
 * &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmFindConVarIt()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmfindconvarit)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmResolveFlag()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmresolveflag)
+* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[hmResolveFlags()](https://github.com/nigelSaysHesHappy/halfMod/wiki/halfMod-API-Overview#hmresolveflags)
 
 # Events
 
@@ -1585,3 +1587,15 @@ Returns a pointer to the hmConVar in question.
 std::vector<hmConVar>::iterator hmFindConVarIt(const std::string &name);
 ```
 Returns an iterator to the hmConVar in question.
+
+## hmResolveFlag
+```C++
+int hmResolveFlag(char flag);
+```
+Returns the integer representation of `flag`.
+
+## hmResolveFlags
+```C++
+int hmResolveFlags(const std::string &flags);
+```
+Returns the integer representation of `flags`. Passes each char to `hmResolveFlag()` and OR's the values together.
