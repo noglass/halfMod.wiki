@@ -148,7 +148,8 @@ int onCustom5(hmHandle&,smatch) | Called when a console filter registered to ID 
 
 Event | Description
  :--- | :---
-void onPluginStart(hmHandle&,hmGlobal*); | Called on plugin load
+int onPluginStart(hmHandle&,hmGlobal*); | Called on plugin load. Return non-0 to prevent the plugin from loading
+int onPluginsLoaded(hmHandle&); | Called when all plugins have finished loading
 void onPluginEnd(hmHandle&); | Called on plugin unload
 int onHShellDisconnect(hmHandle&); | Called when halfMod has disconnected from halfShell
 int onServerShutdownPost(hmHandle&); | Called when the Minecraft server has completely finished shutting down and is no longer running
