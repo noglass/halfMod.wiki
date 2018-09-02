@@ -5,7 +5,7 @@ For example, to run the command `hm_info player` in chat, type: `!info player`.
 # Internal halfShell Commands
 These commands can only be run from the halfShell console, halfMod console, or `hm_rcon`.
 Command | Description
-:--- | :---
+:--- | :---:
 `hs` | Replies to the requesting mod with version info.
 `hs list` | Replies to the requesting mod listing the currently connected mods.
 `hs raw <message ...>` | Sends a raw message to the requesting mod.
