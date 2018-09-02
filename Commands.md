@@ -3,7 +3,7 @@ All commands that begin with `hm_` can be run from chat by replacing the `hm_` w
 For example, to run the command `hm_info player` in chat, type: `!info player`.
 
 # Internal halfShell Commands
-These commands can only be run from the halfShell console, halfMod console, or `hm_rcon`.
+These commands can only be run from the halfShell console, halfMod console, or `hm_rcon`.  
 Command | Description
 :--- | :---:
 `hs` | Replies to the requesting mod with version info.
