@@ -95,7 +95,7 @@ Command | Flag | Description
 # flags
 Command | Flag | Description
 :--- | :---: | :---:
-`hm_flags <targets> [+/add|-/remove|toggle] <flags>` | FLAG_ROOT (z) | Changes clients admin flags on the fly. The second argument defaults to toggle if left empty.
+`hm_flags <targets> [+/add\|-/remove\|toggle] <flags>` | FLAG_ROOT (z) | Changes clients admin flags on the fly. The second argument defaults to toggle if left empty.
 
 # log
 Command | Flag | Description
@@ -103,11 +103,11 @@ Command | Flag | Description
 `hm_captainslog <message>` | none | Log something that only you can see.
 `hm_captainslog [N]` | none | View N lines of the log.
 `hm_captainslog <N> <pattern>` | none | View N lines of the log containing pattern.
-`hm_captainslog <N> filter text|wild|regex <pattern>` | none | Set the type of pattern to be text, wildcard, or regex.
+`hm_captainslog <N> filter text\|wild\|regex <pattern>` | none | Set the type of pattern to be text, wildcard, or regex.
 `hm_publiclog [message]` | none | Log something publicly.
 `hm_publiclog [N]` | none | View N lines of the log.
 `hm_publiclog <N> <pattern>` | none | View N lines of the log containing pattern.
-`hm_publiclog <N> filter text|wild|regex <pattern>` | none | Set the type of pattern to be text, wildcard, or regex.
+`hm_publiclog <N> filter text\|wild\|regex <pattern>` | none | Set the type of pattern to be text, wildcard, or regex.
 
 # mailbox
 Command | Flag | Description
@@ -155,7 +155,7 @@ Command | Flag | Description
 # villager_shops
 Command | Flag | Description
 :--- | :---: | :---:
-`hm_newshop <profession#[,career#=1]|random> [noai=false] [invulnerable=false] [custom_name]` | none | `noai` and `invulnerable` each cost 1 diamond, custom_name is free.
+`hm_newshop <profession#[,career#=1]\|random> [noai=false] [invulnerable=false] [custom_name]` | none | `noai` and `invulnerable` each cost 1 diamond, custom_name is free.
 `hm_restockshop` | none | Restock and receive payments from a villager shop.
 
 # vote
@@ -174,4 +174,4 @@ Command | Flag | Description
 `hm_warpadd <name>` | FLAG_ADMIN (a) | Create a new warp point. Uses current coords.
 `hm_warpadd <name> <dimension> <x> <y> <z>` | FLAG_ADMIN (a) | Create a new warp point. Uses the specified coords.
 `hm_warpmenu` | none | Open the warp menu.
-`hm_warprem <name>` FLAG_ADMIN (a) | Remove a warp point.
+`hm_warprem <name>` | FLAG_ADMIN (a) | Remove a warp point.
