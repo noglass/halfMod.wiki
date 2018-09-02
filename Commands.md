@@ -76,10 +76,38 @@ Command | Flag | Description
 `hm_whereami` | none | Displays your current coordinates to the entire server.
 `hm_whois <target>` | FLAG_ADMIN (a) | Displays, privately, everything halfMod knows about the player(s).
 
+# disco
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_disco` | FLAG_INVENTORY (i) | Toggle disco mode.
+`hm_votedisco` | FLAG_VOTE (i) | All aboard the disco train!
+
+# easycompile
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_compile <plugin>` | FLAG_ROOT (z) | Unload, compile, and reload a plugin.
+
 # enderbow
 Command | Flag | Description
 :--- | :---: | :---:
 `hm_enderbow` | FLAG_CVAR (h) | Enable/Disable ender bows.
+
+# flags
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_flags <targets> [+/add|-/remove|toggle] <flags>` | FLAG_ROOT (z) | Changes clients admin flags on the fly. The second argument defaults to toggle if left empty.
+
+# log
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_captainslog <message>` | none | Log something that only you can see.
+`hm_captainslog [N]` | none | View N lines of the log.
+`hm_captainslog <N> <pattern>` | none | View N lines of the log containing pattern.
+`hm_captainslog <N> filter text|wild|regex <pattern>` | none | Set the type of pattern to be text, wildcard, or regex.
+`hm_publiclog [message]` | none | Log something publicly.
+`hm_publiclog [N]` | none | View N lines of the log.
+`hm_publiclog <N> <pattern>` | none | View N lines of the log containing pattern.
+`hm_publiclog <N> filter text|wild|regex <pattern>` | none | Set the type of pattern to be text, wildcard, or regex.
 
 # mailbox
 Command | Flag | Description
@@ -94,10 +122,20 @@ Command | Flag | Description
 `hm_mb_return <N> [message ...]` | none | Return the attachment from the `N`th item in your mailbox to the original sender with an optional message.
 `hm_mb_delete <N>` | none | Delete the `N`th item in your mailbox. You will lose any unclaimed attachments.
 
+# motd
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_motd_reload` | FLAG_CHAT (c) | Reload the motd files.
+
 # reservedslots
 Command | Flag | Description
 :--- | :---: | :---:
 `hm_reservedslots <slots>` | FLAG_CVAR (h) | Set the number of slots to keep reserved to `slots`. Default is `1`.
+
+# skulldrop
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_givemehead <player>` | FLAG_CHEATS (x) | Get the head of a player.
 
 # statbar
 Command | Flag | Description
@@ -113,3 +151,27 @@ Command | Flag | Description
 Command | Flag | Description
 :--- | :---: | :---:
 `hm_telepearl [player]` | FLAG_SLAY (s) | Set the player that your enderpearls will summon. Empty `player` will disable the telepearl for you so your pearls will work like normal.
+
+# villager_shops
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_newshop <profession#[,career#=1]|random> [noai=false] [invulnerable=false] [custom_name]` | none | `noai` and `invulnerable` each cost 1 diamond, custom_name is free.
+`hm_restockshop` | none | Restock and receive payments from a villager shop.
+
+# vote
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_createvote <agenda>` | FLAG_VOTE (v) | Initiate a vote.
+`hm_createvote <agenda> <candidate 1> <candidate 2> [more candidates ...]` | FLAG_VOTE (v) | Initiate a vote.
+`hm_vote <#>` | none | Cast a vote.
+`hm_voterun <command> <agenda>` | FLAG_VOTE (v) | Initiate a vote to run a command. `command` can be separated with semi-colons to set different commands for each candidate.
+`hm_voterun <command> <agenda> <candidate 1> <candidate 2> [more candidates ...]` | FLAG_VOTE (v) | Initiate a vote to run a command.
+
+# warp_points
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_warp <name>` | none | Warp to a point.
+`hm_warpadd <name>` | FLAG_ADMIN (a) | Create a new warp point. Uses current coords.
+`hm_warpadd <name> <dimension> <x> <y> <z>` | FLAG_ADMIN (a) | Create a new warp point. Uses the specified coords.
+`hm_warpmenu` | none | Open the warp menu.
+`hm_warprem <name>` FLAG_ADMIN (a) | Remove a warp point.
