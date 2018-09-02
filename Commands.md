@@ -2,6 +2,18 @@ All commands that begin with `hm_` can be run from chat by replacing the `hm_` w
 
 For example, to run the command `hm_info player` in chat, type: `!info player`.
 
+# Internal halfShell Commands
+These commands can only be run from the halfShell console, halfMod console, or `hm_rcon`.
+Command | Description
+:--- | :---
+`hs` | Replies to the requesting mod with version info.
+`hs list` | Replies to the requesting mod listing the currently connected mods.
+`hs raw <message ...>` | Sends a raw message to the requesting mod.
+`hs relay <command ...>` | Relay a command back to the requesting mod as the server.
+`hs relayall <command ...>` | Relay a command back to all mods as the server.
+`hs relayto <N> <command ...>` | Relay a command back to the Nth mod as the server.
+`hs wall <message ...>` | Send a message to all mods, note: can be intercepted as a trigger by the mods.
+
 # Internal halfMod Commands
 Command | Flag | Description
 :--- | :---: | :---:
@@ -12,13 +24,15 @@ Command | Flag | Description
 `hm plugins unload <plugin>` | null | Unload a plugin. `plugin` can be the name, path, or number (order in which it was loaded) of the plugin.
 `hm plugins reload <plugin>` | null | Reload a plugin. `plugin` can be the name, path, or number (order in which it was loaded) of the plugin.
 `hm_credits` | none | Print credits.
+`hm_cvar <convar> [value]` | FLAG_CVAR (h) | Set or view the value of a ConVar.
+`hm_cvarinfo [criteria] [page]` | FLAG_CVAR (h) | Lists all registered ConVars, displays 10 per page. If `criteria` is provided then only ConVars whose name or description contains criteria will be displayed.
 `hm_exec <cfg file name>` | FLAG_CONFIG (f) | Execute a file as the server. Each line being a separate command. halfMod commands as well as minecraft commands are allowed here.
-`hm_info [page]` | FLAG_ADMIN (a) | Lists all commands registered from loaded plugins. Displays 10 per page.
-`hm_info <criteria> [page]` | FLAG_ADMIN (a) | Same as without a `criteria`, but only displays commands that have `criteria` somewhere in their command name or description.
+`hm_info [criteria] [page]` | FLAG_ADMIN (a) | Lists all commands registered from loaded plugins, displays 10 per page. If `criteria` is provided then only commands whose name or description contains criteria will be displayed.
 `hm_info plugin <plugin> [page]` | FLAG_ADMIN (a) | Lists all commands registered by the provided plugin. `plugin` can be the name, path, or number (order in which it was loaded) of the plugin. A search criteria may not be provided for this method.
 `hm_rcon <command ...>` | FLAG_RCON (r) | Execute a single command as the server. Accepts Minecraft commands as well as any created by halfMod or any plugins.
 `hm_rehashfilter` | FLAG_CONFIG (f) | Reload the console filter file (filled with regex patterns to ignore from server output). Located at `./halfMod/config/consolefilter.txt`
 `hm_reloadadmins` | FLAG_CONFIG (f) | Reload the admin config file. Located at `./halfMod/config/admins.conf`.
+`hm_resetcvar <convar>` | FLAG_CVAR (h) | Reset a ConVar to its default value.
 `hm_version` | none | Print various version info.
 
 # admincmds
