@@ -206,6 +206,7 @@ extern "C" int diamondsCmd(hmHandle &handle, const hmPlayer &client, std::string
 `args` contains all the arguments that were passed to the command. `args[0]` is always the name of the command.  
 For this command, we don't care about the arguments.  
 `argc` is the size of `args`.  
+`hmSendRaw` will execute Minecraft commands as the server.  
 Returning `0` allows halfMod to keep processing the message, meaning other commands or events like `onPlayerText` can still be triggered.  
 Returning non-0 prevents this behaviour.  
 
