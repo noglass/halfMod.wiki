@@ -289,13 +289,15 @@ extern "C" int enabledPlugin(hmConVar &cvar, std::string oldVal, std::string new
 
 extern "C" int diamondsCmd(hmHandle &handle, const hmPlayer &client, std::string args[], int argc)
 {
-    hmSendRaw("give " + client.name + " minecraft:diamond " + std::to_string((rand() % 64) + 1));
+    if (firstEnabled)
+        hmSendRaw("give " + client.name + " minecraft:diamond " + std::to_string((rand() % 64) + 1));
     return 0;
 }
 
 extern "C" int helloCmd(hmHandle &handle, const hmPlayer &client, std::string args[], int argc)
 {
-    hmSendRaw("say Hello " + client.name + "!");
+    if (firstEnabled)
+        hmSendRaw("say Hello " + client.name + "!");
     return 0;
 }
 ```
