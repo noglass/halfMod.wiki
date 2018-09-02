@@ -197,7 +197,8 @@ By returning `0`, we are allowing halfMod to process any other possible hooks as
 ```cpp
 extern "C" int diamondsCmd(hmHandle &handle, const hmPlayer &client, std::string args[], int argc)
 {
-    hmSendRaw("give " + client.name + " minecraft:diamond " + std::to_string((rand() % 64) + 1));
+    if (firstEnabled)
+        hmSendRaw("give " + client.name + " minecraft:diamond " + std::to_string((rand() % 64) + 1));
     return 0;
 }
 ```
@@ -211,7 +212,8 @@ Returning non-0 prevents this behaviour.
 ```cpp
 extern "C" int helloCmd(hmHandle &handle, const hmPlayer &client, std::string args[], int argc)
 {
-    hmSendRaw("say Hello " + client.name + "!");
+    if (firstEnabled)
+        hmSendRaw("say Hello " + client.name + "!");
     return 0;
 }
 ```
