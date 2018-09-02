@@ -1,6 +1,8 @@
 Console Variables, ConVars, or cvars for short can be integers, floats, booleans, or strings.  
 
-They are initialized with default values and can be given minimum and maximum values for integers and floats.  
+They are initialized with default values and can be given minimum and maximum values for integers, floats, and booleans.  
+
+For booleans, only non-0 number values and "true" will evaluate to `true`. Everything else is treated as false.  
 
 There are four flags that can be associated with a ConVar:
 
