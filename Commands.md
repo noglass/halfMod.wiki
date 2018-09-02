@@ -127,11 +127,6 @@ Command | Flag | Description
 :--- | :---: | :---:
 `hm_motd_reload` | FLAG_CHAT (c) | Reload the motd files.
 
-# reservedslots
-Command | Flag | Description
-:--- | :---: | :---:
-`hm_reservedslots <slots>` | FLAG_CVAR (h) | Set the number of slots to keep reserved to `slots`. Default is `1`.
-
 # skulldrop
 Command | Flag | Description
 :--- | :---: | :---:
