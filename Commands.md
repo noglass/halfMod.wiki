@@ -60,6 +60,14 @@ Command | Flag | Description
 `hm_slay <target>` | FLAG_SLAY (s) | Kill player(s).
 `hm_explode <target>` | FLAG_SLAY (s) | Kill player(s) with an explosion.
 
+# advbans
+Command | Flag | Description
+:--- | :---: | :---:
+`hm_bline <pattern> [minutes] [reason]` | FLAG_BAN (b) | Ban a username:uuid@ip mask for `minutes` minutes, 0 for permanent.
+`hm_kline <pattern> [minutes] [reason]` | FLAG_BAN (b) | Auto kick a username:uuid@ip mask for `minutes` minutes, 0 for permanent.
+`hm_unbline <pattern>` | FLAG_UNBAN (u) | Remove a bline pattern, but not any of the bans it created.
+`hm_unkline <pattern>` | FLAG_UNBAN (u) | Remove a kline pattern.
+
 # baseplayerinfo
 Command | Flag | Description
 :--- | :---: | :---:
