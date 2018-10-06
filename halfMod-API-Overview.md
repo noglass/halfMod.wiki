@@ -123,6 +123,7 @@ int onPlayerJoin(hmHandle&,smatch); | Called when a player has fully joined the 
 int onWarnThread(hmHandle&,smatch); | Called on all [Server thread/WARN] lines | 1 = thread message
 int onInfoThread(hmHandle&,smatch); | Called on all [Server thread/INFO] lines | 1 = thread message
 int onServerShutdown(hmHandle&,smatch); | Called on all [Server Shutdown Thread/INFO] lines | 1 = shutdown message
+int onServerShutdownPost(hmHandle&,smatch); | Called when the Minecraft server has completely finished shutting down and is no longer running | 1 = exit status
 int onPlayerDisconnect(hmHandle&,smatch); | Called when a player disconnects | 1 = player name, 2 = reason
 int onPlayerLeave(hmHandle&,smatch); | Called when a player has fully left the server | 1 = player name
 int onPlayerAdvancement(hmHandle&,smatch); | Called when a player completes an advancement | 1 = player name, 2 = advancement
@@ -152,7 +153,6 @@ int onPluginStart(hmHandle&,hmGlobal*); | Called on plugin load. Return non-0 to
 int onPluginsLoaded(hmHandle&); | Called when all plugins have finished loading
 void onPluginEnd(hmHandle&); | Called on plugin unload
 int onHShellDisconnect(hmHandle&); | Called when halfMod has disconnected from halfShell
-int onServerShutdownPost(hmHandle&); | Called when the Minecraft server has completely finished shutting down and is no longer running
 int onRehashFilter(hmHandle&); | Called when the console filter file has been rehashed or hashed for the first time.
 
 ### Events within Extensions:
