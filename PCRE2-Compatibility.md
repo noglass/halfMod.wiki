@@ -40,4 +40,4 @@ int exampleHook(hmHandle &handle, hmHook hook, rens::smatch args)
 
 # Compiling
 
-If you are not compiling with the compile script, then you need to check the contents of `./src/usePRCE2.sh` and if $usePCRE` is true, link the library with `./src/o/pcre2halfwrap.o` and `-lpcre2-8`.
+If you are not compiling with the compile script, then you need to check the contents of `./src/usePRCE2.sh` and if `$usePCRE` is true, link the library with `./src/o/pcre2halfwrap.o` and `-lpcre2-8`.
